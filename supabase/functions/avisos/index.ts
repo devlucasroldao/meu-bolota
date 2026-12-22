@@ -1,6 +1,6 @@
 import webpush from "npm:web-push@3.6.7";
 import { createClient } from "npm:@supabase/supabase-js@2.49.4";
-import * as L from "https://meu-dia-lucas-rld.vercel.app/logica.js";
+import * as L from "https://meu-dia-zeta-one.vercel.app/logica.js";
 const url = Deno.env.get("SUPABASE_URL")!;
 const chave = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY") ?? Object.values(JSON.parse(Deno.env.get("SUPABASE_SECRET_KEYS") ?? "{}"))[0] as string;
 const db = createClient(url, chave, { auth: { persistSession: false } });
@@ -23,7 +23,7 @@ async function manda(aps: any[], aviso: unknown, v: any) {
   let n = 0;
   for (const a of aps) {
     try {
-      const r = webpush.generateRequestDetails(a.dados, JSON.stringify(aviso), { TTL: 900, urgency: "high", vapidDetails: { subject: "https://meu-dia-lucas-rld.vercel.app", publicKey: v.publicKey, privateKey: v.privateKey } } as any);
+      const r = webpush.generateRequestDetails(a.dados, JSON.stringify(aviso), { TTL: 900, urgency: "high", vapidDetails: { subject: "https://meu-dia-zeta-one.vercel.app", publicKey: v.publicKey, privateKey: v.privateKey } } as any);
       const x = await fetch(a.endpoint, { method: "POST", headers: r.headers as any, body: r.body as any, redirect: "error" });
       if (x.ok) n++;
       else { console.log("push", x.status, await x.text()); if (x.status === 404 || x.status === 410) await db.from("aparelhos").delete().eq("endpoint", a.endpoint); }
