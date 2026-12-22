@@ -1,0 +1,39 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Meu dia</title>
+<meta name="robots" content="noindex"><meta name="theme-color" content="#3a35a8"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Meu dia">
+<link rel="manifest" href="/manifest.webmanifest"><link rel="icon" href="/icone-192.png"><link rel="apple-touch-icon" href="/icone-180.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&display=swap"><link rel="stylesheet" href="/estilo.css"></head><body>
+<header class="hero g" id="hero" data-p="dia">
+<svg viewBox="0 0 1200 190" preserveAspectRatio="none" aria-hidden="true"><path fill="var(--m1)" d="M0 110C170 40 300 60 470 105S800 30 960 70s170 40 240 20V190H0Z"/><path fill="var(--m2)" d="M0 155c220-60 380-10 600 0s400-60 600-25v60H0Z"/></svg>
+<div class="orb" id="orb"></div>
+<div class="in"><div class="top"><h1 id="date"></h1><div class="seg" role="group" aria-label="Modo"><button id="m-ferias">Férias</button><button id="m-faculdade">Faculdade</button></div></div>
+<p id="now" aria-live="polite"></p><p id="sub"></p></div>
+</header>
+<section id="login" class="g" hidden><h2 id="lt">Entre no seu dia</h2><form id="lf"><div id="lew"><label for="le">E-mail</label><input id="le" type="email" autocomplete="username" required></div><label for="lp" style="margin-top:12px">Senha</label><input id="lp" type="password" autocomplete="current-password" required><div class="row"><button class="p" id="lb">Entrar</button><button id="lc">Criar conta</button></div></form><button class="lk" id="lr">Esqueci a senha</button><p id="lm" aria-live="polite"></p></section>
+<div id="app" hidden><main class="g">
+<div class="col">
+<section class="train" id="treino"><h2 id="tt"></h2><p id="td"></p><div class="row" id="tb"></div>
+<div id="tx" hidden><div class="row"><div><label for="tmin">Quantos minutos</label><input id="tmin" inputmode="numeric"></div><div style="flex:2 1 180px"><label for="tnota">O que treinei</label><input id="tnota" placeholder="Supino 40 kg, 4 x 10"></div></div></div></section>
+<section id="esporte"><h2>Esportes</h2><p class="mut">Pedalou, correu, jogou bola? Anote aqui.</p><div id="al"></div>
+<form id="af"><div class="row"><div><label for="atipo">Atividade</label><select id="atipo"><option>Pedal</option><option>Corrida</option><option>Caminhada</option><option>Natação</option><option>Futebol</option><option>Outro</option></select></div><div><label for="adist" id="adl">Distância (km)</label><input id="adist" inputmode="decimal"></div><div><label for="amin">Minutos</label><input id="amin" inputmode="numeric"></div></div>
+<label for="anota" style="margin-top:12px">Detalhe, se quiser</label><input id="anota"><div class="row"><button class="p">Anotar</button></div><p class="mut" id="ae" aria-live="polite"></p></form></section>
+<section id="sono"><h2>Sono</h2><p class="mut" id="sl"></p>
+<div class="row"><div><label for="dormiu">Dormi às</label><input type="time" id="dormiu"></div><div><label for="acordou">Acordei às</label><input type="time" id="acordou"></div></div>
+<div class="row"><button class="p" id="bed">Vou dormir agora</button><button id="wake">Acordei agora</button></div><p class="mut" id="bn"></p></section>
+<section id="semana"><h2 id="wt">Semana</h2><p class="mut" id="ws"></p><div class="week" id="week"></div></section>
+<section class="train" id="plano"><h2>Mudar o plano com IA</h2><p>Copie o pedido, cole na IA que você usa e conte sua rotina. Depois traga a resposta para cá.</p>
+<div class="row"><button class="p" id="cp">Copiar pedido</button></div><textarea id="pr" readonly rows="6" hidden aria-label="Pedido para a IA"></textarea>
+<label for="ia" style="margin-top:16px">Resposta da IA</label><textarea id="ia" rows="4" placeholder="Cole aqui"></textarea>
+<div class="row"><button id="ve">Conferir plano</button><button id="un" hidden>Voltar ao plano anterior</button></div><div id="pv" aria-live="polite"></div></section>
+</div>
+<div class="col">
+<section id="comida"><h2>Comida</h2><p class="mut">Marque se comeu o do plano, ou escreva o que comeu e quanto. Meta: <span id="mp">155</span> g de proteína no dia.</p><div id="meals"></div></section>
+<section id="relogio"><h2>Do relógio</h2><div class="row"><div><label for="passos">Passos</label><input id="passos" inputmode="numeric"></div><div><label for="kcal">Calorias gastas</label><input id="kcal" inputmode="numeric"></div></div></section>
+<section id="avisos"><h2>Avisos</h2><p class="mut" id="avt"></p><div class="row"><button class="p" id="avl" hidden>Ligar avisos</button><button id="avb" hidden>Mandar um teste</button><button id="avd" hidden>Desligar</button></div>
+<label class="sw"><input type="checkbox" id="av-cama">Hora de dormir, 10 min antes</label><label class="sw"><input type="checkbox" id="av-treino">Treino</label><label class="sw"><input type="checkbox" id="av-comida">Refeições</label></section>
+<details id="ajuste"><summary>Mudar horários e dias de treino</summary><div id="cfg"></div></details>
+<section id="conta"><p class="mut">Conta: <span id="quem"></span></p><div class="row"><button id="sair">Sair da conta</button></div></section>
+</div></main></div>
+<nav id="nav" hidden aria-label="Ir para"><a href="#treino">Treino</a><a href="#comida">Comida</a><a href="#sono">Sono</a><a href="#esporte">Esporte</a><a href="#semana">Semana</a></nav>
+<p id="st" class="g">Abrindo seus registros…</p>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.js" integrity="sha384-rwykjmWNwVxboyFmvK9OXN0wj9hnMHA2aAHtits54DuACyCq0M2PrSNxhRb+hvXT" crossorigin="anonymous"></script>
+<script type="module" src="/app.js"></script></body></html>
