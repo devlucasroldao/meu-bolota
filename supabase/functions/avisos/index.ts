@@ -1,6 +1,43 @@
+// @ts-nocheck
 import webpush from "npm:web-push@3.6.7";
 import { createClient } from "npm:@supabase/supabase-js@2.49.4";
-import * as L from "https://meu-dia-zeta-one.vercel.app/logica.js";
+// Copiado de site/logica.js
+const TR={A:'peito, ombro e tríceps',B:'costas e bíceps',C:'pernas e abdômen'};
+const DEF={ferias:{acordar:'05:20',dormir:'22:00',dias:[2,3,4]},faculdade:{acordar:'05:20',dormir:'22:00',acordarAula:'07:00',dormirAula:'23:45',dias:[1,5,6],aulas:[1,2,3]}};
+const REF=[['05:40','Pré-treino','60 g de aveia + 1 banana','treino'],['07:30','Café da manhã','2 ovos + 3 claras, 2 fatias de pão integral, 80 g de cottage','sempre'],['12:00','Almoço','180 g de frango (cru), 150 g de arroz, 1 concha de feijão, salada','sempre'],['15:30','Lanche da tarde','1 iogurte grego (170 g), 1 fruta, 20 g de castanhas','sempre'],['17:50','Lanche da mochila','1 banana + 2 ovos cozidos','aula'],['19:00','Jantar','160 g de frango ou peixe (cru), 100 g de batata-doce, salada','sem aula'],['23:15','Chegada da faculdade','Omelete de 3 ovos com cottage','aula']].map(([hora,nome,itens,quando])=>({hora,nome,itens,quando}));
+const cama=b=>{const d=min(b.dormir);return d<min(b.acordar)?d+1440:d};
+const slug=t=>t.normalize('NFD').replace(/[^a-zA-Z0-9]+/g,'').toLowerCase()||'x';
+const pad=n=>String(n).padStart(2,'0'),key=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const D=k=>{const[a,b,c]=k.split('-');return new Date(+a,b-1,+c,12)},add=(k,n)=>{const d=D(k);d.setDate(d.getDate()+n);return key(d)},dow=k=>D(k).getDay();
+const min=t=>{const[a,b]=t.split(':');return a*60+ +b},hm=m=>pad(Math.floor(m/60))+':'+pad(m%60);
+const todayKey=n=>key(new Date(n.getTime()-4*36e5));
+const conf=(c,m)=>({...DEF[m],...(c.horarios?.[m]||{})});
+const sono=d=>{if(!d?.dormiu||!d?.acordou)return null;return (min(d.acordou)-min(d.dormiu)+1440)%1440};
+function base(c,k){const m=c.modo||'ferias',f=conf(c,m),w=dow(k),fac=m==='faculdade',aula=fac&&f.aulas.includes(w),pos=fac&&f.aulas.includes((w+6)%7);
+ return{m,f,w,aula,pos,plan:f.dias.includes(w),acordar:pos?f.acordarAula:f.acordar,dormir:aula?f.dormirAula:f.dormir}}
+function treino(days,c,k){
+ const seg=add(k,-((dow(k)+6)%7)),wk=[...Array(7)].map((_,i)=>add(seg,i)),t=x=>days[x]?.treino;
+ const feitos=wk.filter(x=>t(x)?.st==='feito').length;
+ const last=Object.keys(days).filter(x=>x<k&&t(x)?.st==='feito').sort().pop();
+ const nx=l=>({A:'B',B:'C',C:'A'})[l]||'A',hoje=t(k)?.st?t(k):null,letra=hoje?.letra||nx(last&&t(last).letra),meta=c&&base(c,k).f.dias.length;
+ const falta=x=>wk.filter(y=>y<x&&['nao','minimo'].includes(t(y)?.st)&&base(c,y).plan).length-wk.filter(y=>y<x&&t(y)?.st==='feito'&&!base(c,y).plan).length;
+ const treina=x=>{const b=base(c,x);return b.plan||(wk.includes(x)&&b.w!==0&&!b.pos&&falta(x)>0)};
+ let prox=add(k,1);for(let i=0;i<13&&!treina(prox);i++)prox=add(prox,1);
+ return{seg,wk,feitos,meta,letra,hoje,dia:treina(k),repo:treina(k)&&!base(c,k).plan,prox,proxLetra:hoje?.st==='feito'?nx(letra):letra,pouco:(sono(days[k])??999)<300}}
+function agenda(c,k,tr){const b=base(c,k),a=[];
+ a.push([b.acordar,'Acordar','Água e creatina']);
+ if(tr)a.push([b.pos?hm(min(b.acordar)+15):hm(min(b.acordar)+40),'Treino','']);
+ for(const x of c.refeicoes||REF){const q=x.quando;if(q==='treino'&&(!tr||b.pos)||q==='aula'&&!b.aula||q==='sem aula'&&b.aula)continue;a.push([x.hora,x.nome,x.itens,slug(x.nome)])}
+ a.push([b.dormir,'Dormir','']);const o=x=>x[1]==='Dormir'?cama(b):min(x[0]);return a.sort((x,y)=>o(x)-o(y))}
+function minutos(n){return n.getHours()*60+n.getMinutes()+(key(n)!==todayKey(n)?1440:0)}
+function amanha(days,c,K,T){return treino(days,c,add(K,1)).dia?'Amanhã tem treino '+T.proxLetra+'.':'Amanhã é dia de descansar.'}
+function avisos(days,c,n){const K=todayKey(n),m=minutos(n),d=days[K]||{},T=treino(days,c,K),b=base(c,K),p={cama:true,comida:true,treino:true,...c.avisos},l=[];
+ const por=(q,t,tipo,titulo,corpo)=>{if(p[q]&&m>=t&&m-t<4)l.push({dia:K,tipo,titulo,corpo})};
+ por('cama',cama(b)-10,'cama','Cama em 10 minutos',amanha(days,c,K,T));
+ for(const x of agenda(c,K,T.dia)){if(x[3]&&!d.ref?.[x[3]]?.ok)por('comida',min(x[0]),'r-'+x[3],x[1],x[2]);
+  if(x[1]==='Treino'&&!d.treino?.st)por('treino',min(x[0]),'treino','Hora do treino '+T.letra,T.pouco?'Você dormiu pouco. Vale trocar por uma caminhada de 20 min.':(c.treinos?.[T.letra]||TR[T.letra]))}
+ if(T.dia&&!d.treino?.st)por('treino',1200,'cobra','Treinou hoje?','Se não deu, faça o mínimo de 10 minutos. O treino passa para outro dia.');
+ return l}
 const url = Deno.env.get("SUPABASE_URL")!;
 const chave = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY") ?? Object.values(JSON.parse(Deno.env.get("SUPABASE_SECRET_KEYS") ?? "{}"))[0] as string;
 const db = createClient(url, chave, { auth: { persistSession: false } });
@@ -55,7 +92,7 @@ Deno.serve(async (req) => {
         delete days.config;
         let local: Date;
         try { local = new Date(agora.toLocaleString("sv-SE", { timeZone: cfg.fuso ?? "America/Sao_Paulo" }).replace(" ", "T")); } catch { continue; }
-        for (const a of L.avisos(days, cfg, local)) {
+        for (const a of avisos(days, cfg, local)) {
           const { error: ja } = await db.from("avisos_enviados").insert({ user_id: id, dia: a.dia, tipo: a.tipo });
           if (!ja) n += await manda(aps.filter((x) => x.user_id === id), a, v);
         }
