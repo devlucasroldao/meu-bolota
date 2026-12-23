@@ -59,8 +59,8 @@ function minutos(n){return n.getHours()*60+n.getMinutes()+(key(n)!==todayKey(n)?
 function amanha(days,c,K,T){const A=treino(days,c,add(K,1));if(A.talvez)return'Amanhã você decide se treina.';return A.dia?'Amanhã tem treino '+T.proxLetra+'.':'Amanhã é dia de descansar.'}
 function avisos(days,c,n){const K=todayKey(n),m=minutos(n),d=days[K]||{},T=treino(days,c,K),b=base(c,K),p={cama:true,comida:true,treino:true,...c.avisos},l=[],am=amanha(days,c,K,T);
  const por=(q,t,tipo,titulo,corpo)=>{if(p[q]&&m>=t&&m-t<4)l.push({dia:K,tipo,titulo,corpo})};
- por('cama',cama(b)-10,'cama','A cama está te chamando','Faltam 10 minutos. '+am);
- por('cama',cama(b)+90,'acabado','Olha o meu estado','Já passou 1h30 da hora de dormir. Larga o celular, vai.');
+ const deitou=!!days[add(K,1)]?.dormiu;if(!deitou)por('cama',cama(b)-10,'cama','A cama está te chamando','Faltam 10 minutos. '+am);
+ if(!deitou)por('cama',cama(b)+90,'acabado','Olha o meu estado','Já passou 1h30 da hora de dormir. Larga o celular, vai.');
  for(const x of agenda(c,K,T.dia)){if(x[3]&&!d.ref?.[x[3]]?.ok)por('comida',min(x[0]),'r-'+x[3],x[1]+': ouvi dizer que tem comida',x[2]);
   if(x[1]==='Treino'&&!d.treino?.st)por('treino',min(x[0]),'treino','Hora do treino '+T.letra+'. Bora?',T.pouco?'Você dormiu pouco. Vale trocar por uma caminhada de 20 min.':(c.treinos?.[T.letra]||TR[T.letra]))}
  if(T.talvez)por('treino',min(b.acordar)+40,'talvez','Vai treinar hoje?',T.resta===1?'Falta 1 treino nesta semana.':'Faltam '+T.resta+' treinos nesta semana.');

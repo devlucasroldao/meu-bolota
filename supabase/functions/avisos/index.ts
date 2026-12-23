@@ -37,8 +37,8 @@ function minutos(n){return n.getHours()*60+n.getMinutes()+(key(n)!==todayKey(n)?
 function amanha(days,c,K,T){const A=treino(days,c,add(K,1));if(A.talvez)return'Amanhã você decide se treina.';return A.dia?'Amanhã tem treino '+T.proxLetra+'.':'Amanhã é dia de descansar.'}
 function avisos(days,c,n){const K=todayKey(n),m=minutos(n),d=days[K]||{},T=treino(days,c,K),b=base(c,K),p={cama:true,comida:true,treino:true,...c.avisos},l=[],am=amanha(days,c,K,T);
  const por=(q,t,tipo,titulo,corpo)=>{if(p[q]&&m>=t&&m-t<4)l.push({dia:K,tipo,titulo,corpo})};
- por('cama',cama(b)-10,'cama','A cama está te chamando','Faltam 10 minutos. '+am);
- por('cama',cama(b)+90,'acabado','Olha o meu estado','Já passou 1h30 da hora de dormir. Larga o celular, vai.');
+ const deitou=!!days[add(K,1)]?.dormiu;if(!deitou)por('cama',cama(b)-10,'cama','A cama está te chamando','Faltam 10 minutos. '+am);
+ if(!deitou)por('cama',cama(b)+90,'acabado','Olha o meu estado','Já passou 1h30 da hora de dormir. Larga o celular, vai.');
  for(const x of agenda(c,K,T.dia)){if(x[3]&&!d.ref?.[x[3]]?.ok)por('comida',min(x[0]),'r-'+x[3],x[1]+': ouvi dizer que tem comida',x[2]);
   if(x[1]==='Treino'&&!d.treino?.st)por('treino',min(x[0]),'treino','Hora do treino '+T.letra+'. Bora?',T.pouco?'Você dormiu pouco. Vale trocar por uma caminhada de 20 min.':(c.treinos?.[T.letra]||TR[T.letra]))}
  if(T.talvez)por('treino',min(b.acordar)+40,'talvez','Vai treinar hoje?',T.resta===1?'Falta 1 treino nesta semana.':'Faltam '+T.resta+' treinos nesta semana.');
@@ -102,6 +102,17 @@ Deno.serve(async (req) => {
           const { error: ja } = await db.from("avisos_enviados").insert({ user_id: id, dia: a.dia, tipo: a.tipo });
           if (!ja) n += await manda(aps.filter((x) => x.user_id === id), a, v);
         }
+      }
+      const { data: donos } = await db.from("donos").select("user_id");
+      const { data: novas } = await db.from("mensagens").select("id,nome,texto").eq("avisada", false).order("id").limit(20);
+      for (const m of novas ?? []) {
+        const { data: minha } = await db.from("mensagens").update({ avisada: true }).eq("id", m.id).eq("avisada", false).select("id");
+        if (minha?.length) n += await manda(aps.filter((x) => (donos ?? []).some((d) => d.user_id === x.user_id)), { tipo: "suporte-" + m.id, titulo: "Mensagem de " + (m.nome || "alguém"), corpo: m.texto.slice(0, 140) }, v);
+      }
+      const { data: resp } = await db.from("mensagens").select("id,user_id,resposta").not("resposta", "is", null).eq("resposta_avisada", false).order("id").limit(20);
+      for (const m of resp ?? []) {
+        const { data: minha } = await db.from("mensagens").update({ resposta_avisada: true }).eq("id", m.id).eq("resposta_avisada", false).select("id");
+        if (minha?.length) n += await manda(aps.filter((x) => x.user_id === m.user_id), { tipo: "resposta-" + m.id, titulo: "O Lucas respondeu você", corpo: m.resposta.slice(0, 140) }, v);
       }
       return ok({ enviados: n });
     }
