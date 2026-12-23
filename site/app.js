@@ -449,7 +449,7 @@ const A={
  repD:t=>{const k=t.dataset.v,l=repete(k);if(!l.length)return say('Nenhuma refeição de hoje para repetir agora.');const nm=cru(),ref={};for(const x of l){const o=days[k].ref[x[3]];ref[x[3]]={ok:true,txt:o.txt||nm[x[3]]?.itens||'',h:'',q:o.q||''}}const u=faz(K,{ref});say(l.length===1?l[0][1]+' repetido hoje.':l.length+' refeições repetidas hoje.',0,u)},
  diaS:t=>{diaS=t.dataset.v;draw()},
  dq:t=>{ont=+t.dataset.v;sel=selO='';draw()},
- tudo:t=>{const D=Dd(t),m=minutos(new Date()),R={};for(const x of itens(D))if(x.tp==='comida'&&!x.f&&(D!==K||min(x.h)+30<=m))R[x.s]={ok:true,txt:'',q:'sim'};sel='';comemora('Tudo marcado!',['cheio','feliz'],faz(D,{ref:R}))},
+ tudo:t=>{const D=Dd(t),m=minutos(new Date()),R={};for(const x of itens(D))if(x.tp==='comida'&&!x.f&&(D!==K||min(x.h)+30<=m))R[x.s]={ok:true,txt:'',q:'sim'};sel='';comemora('Tudo marcado!',['sonhador','cheio','dentuco'],faz(D,{ref:R}))},
  desfaz:()=>{const f=desfaz;calaSt();f?.()},
  sel:t=>{const v=t.dataset.v;selO='';selAnt=sel;sel=sel===v&&t.dataset.a==='sel'&&!t.classList.contains('b')?'':v;flipa(draw);if(sel&&!pc())mostraSel()},
  selO:t=>{selO=t.dataset.v;flipa(draw);if(selO&&(pc()||!recentes(sel).length))$('s-txt-'+sel)?.focus()},outra:t=>{ont=0;sel=t.dataset.v;selO='outra';draw();if(pc()||!recentes(sel).length)$('s-txt-'+sel)?.focus();else mostraSel()},
@@ -464,8 +464,8 @@ const A={
  comeuOp:t=>{const D=Dd(t),v=t.dataset.v,i=+t.dataset.i,o=ops(v);recem=v;sel='';selO='';comemora('Marcado. Boa!',0,faz(D,{ref:{[v]:{ok:true,txt:i?o[i]:'',h:horaR(t,v),q:o.length?'sim':''}}}))},
  // o que já foi comido antes herda a nota da última vez; se for novo, a linha fica aberta perguntando
  comeuTxt:t=>{const D=Dd(t),v=t.dataset.v,x=(t.dataset.x||V('s-txt-'+v)||V('f-txt')).slice(0,400),h=horaR(t,v);if(!x)return say('Escreva o que você comeu.');const q=ultQ(x),u=faz(D,{ref:{[v]:{ok:true,txt:x,h,q}}});recem=v;selO='';sel=q?'':v;if(q)return comemora('Anotado.',0,u);fecha();aba='hoje';draw();if(!pc())mostraSel();say('Anotado. Seguiu o plano?',0,u)},
- nota:t=>{const D=Dd(t),v=t.dataset.v,q=t.dataset.q,u=faz(D,{ref:{[v]:{q}}});if(!ont)reage({sim:'feliz',meio:'pensativo',fora:'preocupado'}[q],5000);draw();say(q==='sim'?'No plano. Boa!':q==='meio'?'Valeu a honestidade.':'Anotado. Bola pra frente.',0,u)},
- naocomi:t=>{const D=Dd(t),v=t.dataset.v;recem=v;sel=selO='';if(!ont)reage(Math.random()<.12?'drama':['preocupado','poca','bravo'][Math.random()*3|0]);const u=faz(D,{ref:{[v]:{ok:true,txt:'',h:'',q:'pulou'}}});if(folha)fecha();draw();say('Anotado. Pulou essa.',0,u)},
+ nota:t=>{const D=Dd(t),v=t.dataset.v,q=t.dataset.q,u=faz(D,{ref:{[v]:{q}}});if(!ont)reage({sim:Math.random()<.4?'sonhador':'feliz',meio:'pensativo',fora:'preocupado'}[q],5000);draw();say(q==='sim'?'No plano. Boa!':q==='meio'?'Valeu a honestidade.':'Anotado. Bola pra frente.',0,u)},
+ naocomi:t=>{const D=Dd(t),v=t.dataset.v;recem=v;sel=selO='';if(!ont)reage(Math.random()<.12?'drama':['chorao','preocupado','emburrado'][Math.random()*3|0]);const u=faz(D,{ref:{[v]:{ok:true,txt:'',h:'',q:'pulou'}}});if(folha)fecha();draw();say('Anotado. Pulou essa.',0,u)},
  arruma:t=>{ont=Math.round((new Date(K+'T12:00')-new Date(t.dataset.v+'T12:00'))/864e5);sel=selO='';aba='hoje';draw(-1);setTimeout(()=>$('seudia')?.scrollIntoView({block:'start',behavior:calmo||leve?'auto':'smooth'}),60)},
  salvaHora:t=>{const D=Dd(t),v=t.dataset.v,h=V('s-hora-'+v);if(!h)return say('Coloque a hora.');sel='';recem=v;const u=v==='sono'?faz(add(D,1),{dormiu:h}):faz(D,{acordou:h});say('Hora salva.',0,u)},
  pmin:t=>{const i=t.parentNode.querySelector('input'),m=((i.value?min(i.value):420)+ +t.dataset.v+1440)%1440;i.value=pad(Math.floor(m/60))+':'+pad(m%60);i.dispatchEvent(new Event('change',{bubbles:true}))},
@@ -570,7 +570,7 @@ const segue=e=>{ultMov=Date.now();mouse=[e.clientX,e.clientY];acorda()};
 document.addEventListener('pointermove',segue,{passive:true});document.addEventListener('pointerdown',segue,{passive:true});
 document.addEventListener('pointerleave',()=>{alvo(0,0);acorda()});
 // de vez em quando ele faz alguma coisa sozinho
-setInterval(()=>{if(calmo||leve||document.hidden||folha||aba==='voce'||estado()||Date.now()<festa||Date.now()-ultMov<4000)return;const J=['oculos','rindo','pensativo','assobio','vesgo','desconfiado','bigode'];jeito=J[Math.random()*J.length|0];jeitoAte=Date.now()+4200;toque++;draw();setTimeout(draw,4300)},19000);
+setInterval(()=>{if(calmo||leve||document.hidden||folha||aba==='voce'||estado()||Date.now()<festa||Date.now()-ultMov<4000)return;const J=['oculos','rindo','pensativo','assobio','vesgo','desconfiado','bigode','dentuco','bobao','peixe','olhao','emburrado'];jeito=J[Math.random()*J.length|0];jeitoAte=Date.now()+4200;toque++;draw();setTimeout(draw,4300)},19000);
 // parado, ele olha em volta, se ajeita e às vezes dá um pulinho
 (function vida(){setTimeout(()=>{if(!calmo&&!leve&&!document.hidden&&Date.now()-ultMov>2200&&!voo&&Date.now()>tontoAte&&!document.activeElement?.matches('#login input')){const c=Math.random();if(c<.3)alvo(0,0);else if(c<.9)alvo(Math.random()*1.8-.9,Math.random()*1.2-.5);else pula(.4);acorda()}vida()},900+Math.random()*1900)})();
 
@@ -625,6 +625,6 @@ sb.auth.onAuthStateChange((ev,s)=>{if(ev==='PASSWORD_RECOVERY'){modoL='nova';tel
 const livre=()=>!folha&&!fila.length&&!sel&&!document.activeElement?.matches('input,textarea');
 function avisaNova(){if($('nova'))return;const e=document.createElement('div');e.id='nova';e.setAttribute('role','status');e.innerHTML=`<span class="roda">${bicho('feliz','',cfg?.chapeu)}</span><p><b>Tem novidade!</b><small>Versão nova</small></p><button class="p" data-nova="1">Atualizar</button><button class="fx" data-nova="0" aria-label="Agora não">${icone('fecha')}</button>`;
  e.onclick=x=>{const b=x.target.closest('[data-nova]');if(!b)return;x.stopPropagation();if(b.dataset.nova==='0'){e.classList.add('sai');return setTimeout(()=>e.remove(),260)}b.disabled=true;b.textContent='Um instante…';e.classList.add('indo');const t=Date.now(),vai=()=>!fila.length||Date.now()-t>4000?location.reload():setTimeout(vai,150);setTimeout(vai,calmo?0:650)};document.body.append(e)}
-if(navigator.serviceWorker){const tinha=!!navigator.serviceWorker.controller;let nova=!1;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(tinha&&!nova){nova=!0;document.hidden&&livre()?location.reload():avisaNova()}});
+if(window.demo)window.demo.draw=draw;else if(navigator.serviceWorker){const tinha=!!navigator.serviceWorker.controller;let nova=!1;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(tinha&&!nova){nova=!0;document.hidden&&livre()?location.reload():avisaNova()}});
  navigator.serviceWorker.register('/sw.js').then(r=>{const ve=()=>r?.update().catch(()=>{});setInterval(()=>document.hidden||ve(),6e5);document.addEventListener('visibilitychange',()=>{if(!document.hidden)ve();else if(nova&&livre())location.reload()})})}setInterval(()=>draw(),20000);setInterval(()=>uid&&!document.hidden&&carrega(),60000);
 addEventListener('online',()=>uid&&carrega());document.addEventListener('visibilitychange',()=>{if(!document.hidden&&uid){draw();carrega()}});

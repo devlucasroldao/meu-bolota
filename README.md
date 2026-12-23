@@ -20,7 +20,7 @@ De graça, em português, no celular e no computador.
 
 ## Experimente antes de criar conta
 
-Na [página de apresentação](https://meubolota.vercel.app/conheca) dá para viver um dia inteiro com o Bolota em cinco toques. Ele acompanha você pela página, trocando de cara e de chapéu.
+Na [página de apresentação](https://meubolota.vercel.app/conheca) o celular tem o app de verdade, com dados de mentira. O Bolota acompanha você pela página, trocando de cara e de chapéu.
 
 <a href="https://meubolota.vercel.app/conheca"><img src="docs/pagina.webp" alt="Página de apresentação: a frase Você esquece de comer, ele faz drama, e um celular de teste com o Bolota reagindo ao dia" width="720"></a>
 
@@ -45,6 +45,7 @@ JavaScript puro, sem framework e sem etapa de build. O que está em `site/` é o
 | --- | --- |
 | Página de apresentação | `site/index.html`, `site/inicio.js`, `site/inicio.css` |
 | Quem vai para a apresentação e quem vai direto para o app | `site/porta.js` |
+| O app de teste dentro da apresentação, sem servidor e sem salvar nada | `site/demo.html`, `site/demo.js` |
 | Telas e ações do app | `site/app.html`, `site/app.js` |
 | Regras do dia, treino e avisos | `site/logica.js` |
 | O mascote: caras, cores e chapéus, desenhados por código | `site/mascote.js` |

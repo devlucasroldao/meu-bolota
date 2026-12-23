@@ -429,3 +429,4 @@ a.op{text-decoration:none;color:inherit}
 .exe+.exe{margin-top:8px}
 .exe small{white-space:normal!important;overflow:visible!important}
 .rar{display:flex;align-items:center;gap:8px}.rar i{font-style:normal;font-size:.72em;letter-spacing:1px;background:var(--amarelo);color:var(--no-amarelo);border-radius:9px;padding:3px 7px}
+.maos{animation:acena .5s ease-in-out infinite alternate}@keyframes acena{to{transform:translateY(-9px)}}.demo .toque .bicho{transition:opacity .12s}.demo.vazio .toque .bicho{opacity:0}.aqui{animation:aqui .75s ease-in-out 5!important;position:relative;z-index:2}@keyframes aqui{50%{box-shadow:0 0 0 7px color-mix(in srgb,var(--amarelo) 85%,transparent);transform:scale(1.03)}}
