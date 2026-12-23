@@ -34,8 +34,8 @@ const db=$('d-b');let n=0,pts=0,feitos=[],falaD='',preso=0;
 const poe=(h,q,t,alto)=>{db.dataset.h=h;db.dataset.q=q;falaD=t;$('d-fala').textContent=t;clearTimeout(volta);if(onde===db){roupa(db);if(alto!=null)pula(alto)}};
 function passo(foco){$('teste').dataset.ceu=Math.min(n,4);$('d-t').textContent=n<5?D[n][0]:'Domingo';
  $('d-h').hidden=n>4;$('d-h').innerHTML=D.map((d,i)=>`<li ${i===n?'class="agora" aria-current="step"':''}><i>${i<n?bicho(feitos[i],'',d[5]):icone(d[1])}</i>${d[0]}</li>`).join('');
- if(n>4){const f=pts>=4?['estrela','coroa','Dia perfeito','Vou enquadrar.']:pts>=2?['feliz','ovo','Dia bom','Tô orgulhoso. Não espalha.']:pts>=-1?['oculos','bone','Dia mais ou menos','Deu para o gasto.']:['caveira','bruxa','Dia de caveira','Acontece. O próximo começa do zero.'];poe(f[0],f[1],f[3],1);
-  const S=[['Seg','feliz','bone'],['Ter','forte','faixa'],['Qua','poca','cone'],['Qui','oculos','pato'],['Sex','estrela','festa'],['Sáb','cheio','chef']];
+ if(n>4){const f=pts>=4?['estrela','coroa','Dia perfeito','Vou enquadrar.']:pts>=2?['feliz','ovo','Dia bom','Tô orgulhoso. Não espalha.']:pts>=-1?['oculos','pato','Dia mais ou menos','Deu para o gasto.']:['caveira','cone','Dia de caveira','Acontece. O próximo começa do zero.'];poe(f[0],f[1],f[3],1);
+  const S=[['Seg','feliz','ovo'],['Ter','forte','faixa'],['Qua','poca','cone'],['Qui','oculos','coroa'],['Sex','estrela','festa'],['Sáb','cheio','chef']];
   $('d-c').innerHTML=`<h3 tabindex="-1">${f[2]}</h3><p>Todo dia vira uma cara. A sua semana fica assim:</p><ul class="sema">${S.map(x=>`<li>${x[0]}${bicho(x[1],'',x[2])}</li>`).join('')}<li class="hj">Dom${bicho(f[0],'',f[1])}</li></ul><div class="ops"><a class="bt" href="/app#criar">Fazer isso de verdade</a><button data-de="1" class="bt vaz2">Viver outro dia</button></div>`}
  else{const d=D[n];poe(d[4],d[5],d[6]);$('d-c').innerHTML=`<h3 tabindex="-1">${d[2]}</h3><p>${d[3]}</p><div class="ops">${d[7].map((o,i)=>`<button class="bt ${i?'vaz2':''}" data-o="${i}">${o[0]}</button>`).join('')}</div>`}
  if(foco)$('d-c').querySelector('h3').focus({preventScroll:true})}

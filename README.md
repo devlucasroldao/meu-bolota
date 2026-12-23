@@ -12,7 +12,7 @@ De graça, em português, no celular e no computador.
 
 </div>
 
-> **Versão 2.** O Bolota foi redesenhado do zero: corpo de gominha, traço tremido, cor que muda com o humor e 30 caras. A [primeira versão](#primeira-versão) está guardada aqui embaixo.
+> **Versão 2.** O Bolota foi redesenhado do zero: corpo de gominha, traço tremido, cor que muda com o humor e mais de 30 caras. A [primeira versão](#primeira-versão) está guardada aqui embaixo.
 >
 > Projeto aberto e em construção. Funciona hoje, muda toda semana, e aceita ajuda.
 
@@ -33,7 +33,7 @@ Na [página de apresentação](https://meubolota.vercel.app/conheca) dá para vi
 - **Chama na hora certa.** Avisos no celular, inclusive no iPhone, depois de instalar o app na Tela de Início.
 - **Conversa com a sua IA.** Gera um resumo para você colar no ChatGPT, Claude ou Gemini, e aceita de volta um plano pronto.
 - **Mostra qualquer dia de novo.** Toque no calendário para ver o resumo, copiar ou repetir a comida que deu certo.
-- **Troca de chapéu.** Tem panela. Tem pato. Não tem motivo.
+- **Troca de visual.** Tem vocalista de forró. Tem pato. Tem miojo na cabeça. Não tem motivo.
 
 O Bolota não substitui médico, nutricionista ou educador físico.
 

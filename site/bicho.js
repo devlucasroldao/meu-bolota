@@ -1,5 +1,5 @@
 // Ícones e falas. O desenho do Bolota mora em mascote.js.
-export{bicho,NOME,CHAPEUS,vestir,racha,remexe}from'./mascote.js';
+export{bicho,NOME,CHAPEUS,RARO,vestir,racha,remexe}from'./mascote.js';
 const T='#1d1a16';
 const o=(x,y,g=6,s=1.5)=>`<g fill="var(--olho,var(--carta))"><ellipse cx="${x-g/2}" cy="${y}" rx="${s*.8}" ry="${s}"/><ellipse cx="${x+g/2}" cy="${y}" rx="${s*.8}" ry="${s}"/></g>`;
 const dorme=(x,y)=>`<path d="M${x-4} ${y}q1.5 1.5 3 0M${x+1} ${y}q1.5 1.5 3 0" fill="none" stroke="var(--olho,var(--carta))" stroke-width="1.3" stroke-linecap="round"/>`;
@@ -91,6 +91,7 @@ cheio:['Aquele último pedaço falou comigo.','Não me faz rir agora.','Satisfei
 vesgo:['Estou vendo dois de você. Os dois lindos.','Bléé.','Concentração total.'],
 desconfiado:['Você bebeu água hoje? Hmm.','Aham. Sei.','Tem algo no ar. É você.'],
 bigode:['Boa tarde. Sou outra pessoa.','O Bolota? Não conheço esse senhor.','Encantado. Aceita um chá?'],
+monstro:['Raaawr. Desculpa. É o sono.','Não acende a luz.','Eu já fui bonito. Ontem.'],
 acabado:['Olha o meu estado.','Eu só queria dormir.','Apaga a luz, pelo amor.'],
 dormindo:['Zzz. Volta mais tarde.','Shhh.','Cinco minutinhos.']};
 export const frase=(h,i)=>FR[h][i%FR[h].length];

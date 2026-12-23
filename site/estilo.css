@@ -428,3 +428,4 @@ html,#tela,.hoje>section:last-child,#folha,#folha .fb{scrollbar-width:none!impor
 a.op{text-decoration:none;color:inherit}
 .exe+.exe{margin-top:8px}
 .exe small{white-space:normal!important;overflow:visible!important}
+.rar{display:flex;align-items:center;gap:8px}.rar i{font-style:normal;font-size:.72em;letter-spacing:1px;background:var(--amarelo);color:var(--no-amarelo);border-radius:9px;padding:3px 7px}
