@@ -1,6 +1,6 @@
-# Bolota
+# Meu Bolota
 
-App de rotina: sono, treino, comida, esportes e avisos. Funciona no iPhone e no notebook.
+Cuidado diário com alimentação, treino e sono, com um mascote que faz drama se você esquecer. Funciona no iPhone e no notebook.
 
 - `site/`: o app, sem etapa de build. A Vercel publica esta pasta.
 - `supabase/functions/avisos/`: manda os avisos. Tem uma cópia da lógica de `site/logica.js`; se mudar uma, mude a outra e publique a função no Supabase.
