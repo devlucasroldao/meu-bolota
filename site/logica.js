@@ -35,6 +35,9 @@ const num=t=>{const x=parseFloat(String(t).replace(',','.'));return x>0&&x<10000
 const br=x=>x.toLocaleString('pt-BR',{maximumFractionDigits:2});
 // sonecas ficam fora do sono da noite: cada uma tem começo e, quando termina, fim
 const sonecas=d=>Object.entries(d?.soneca||{}).filter(x=>x[1]?.de).sort((a,b)=>a[1].de<b[1].de?-1:1),durS=x=>x.de&&x.ate?(min(x.ate)-min(x.de)+1440)%1440:0;
+// água: cada gole anotado é um item com os ml
+const aguas=d=>Object.entries(d?.agua||{}).filter(x=>x[1]?.ml>0).sort((a,b)=>a[0]<b[0]?-1:1),totA=d=>aguas(d).reduce((q,x)=>q+x[1].ml,0);
+const litro=ml=>ml>=1000?String(Math.round(ml/10)/100).replace('.',',')+' L':ml+' ml';
 const ativs=d=>Object.entries(d?.ativ||{}).filter(x=>x[1]).sort((a,b)=>a[0]<b[0]?-1:1);
 const atxt=a=>[a.dist?br(a.dist)+' '+a.un:'',a.min?dur(Math.round(a.min)):'',a.dist&&a.min&&a.un==='km'?'média de '+br(Math.round(a.dist/a.min*600)/10)+' km/h':'',a.nota].filter(Boolean).join(', ');
 function somas(days,wk){const o={};for(const k of wk)for(const[,a]of ativs(days[k])){const t=o[a.tipo]??={dist:0,min:0,un:a.un};t.dist+=a.dist||0;t.min+=a.min||0}return Object.entries(o).map(([n,t])=>n+': '+([t.dist?br(t.dist)+' '+t.un:'',t.min?dur(Math.round(t.min)):''].filter(Boolean).join(' em ')||'feito'))}
@@ -108,4 +111,4 @@ function resumo(days,c,ks,hoje,aberta){const md=l=>l.length?Math.round(l.reduce(
   if(tot)l.push(ok/tot>=.75?{bom:1,t:'Você marcou '+ok+' de '+tot+' refeições.'}:{bom:0,t:'Faltou marcar '+(tot-ok)+' de '+tot+' refeições.'});
   if(alvo&&(tr>=alvo||!aberta))l.push(tr>=alvo?{bom:1,t:'Meta de treinos batida: '+tr+' de '+alvo+'.'}:{bom:0,t:'Treinos feitos: '+tr+' de '+alvo+'.'})}
  return{reg,sono:S,sonoMeta:Mt,ok,tot,treinos:tr,alvo,ativMin:at,passos:md(ps),dicas:l}}
-export{resumo,DS,DL,TR,DEF,REF,slug,pad,key,add,dow,min,hm,dur,cama,todayKey,conf,sono,base,treino,agenda,num,br,ativs,sonecas,durS,atxt,somas,ler,minutos,amanha,avisos,modoDe,proximo,humor,dia,COMECO,migra,milhar};
+export{resumo,DS,DL,TR,DEF,REF,slug,pad,key,add,dow,min,hm,dur,cama,todayKey,conf,sono,base,treino,agenda,num,br,ativs,aguas,totA,litro,sonecas,durS,atxt,somas,ler,minutos,amanha,avisos,modoDe,proximo,humor,dia,COMECO,migra,milhar};

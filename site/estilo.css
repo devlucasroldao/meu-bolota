@@ -346,3 +346,25 @@ html,#tela,.hoje>section:last-child,#folha,#folha .fb{scrollbar-width:none!impor
 /* cartões de número com cara de botão */
 .nu .nbt{display:flex;align-items:center;justify-content:center;gap:7px;min-height:42px;margin-top:auto;border-radius:16px;background:var(--menta);color:var(--tinta);font-weight:700;font-size:15px}.nu .nbt .ic{width:16px;height:16px;color:var(--verde)}.nu>small{margin-bottom:14px}.nu>.nb{margin:0 0 14px}
 .nao{display:block;margin:10px auto 0;min-height:44px}
+
+/* botões que parecem botões: borda de baixo mais alta, e ela some ao apertar */
+.p,.b,.nu .nbt,.tudo,.rec button,.agc button,.gd2,.mai,.setas button,.lk{--bd:var(--linha)}
+.p{--bd:color-mix(in srgb,var(--verde) 68%,#000)}
+.p,.b,.nu .nbt,.rec button,.agc button,.gd2,.it[data-a],.op[data-a]{box-shadow:0 3px 0 var(--bd,var(--linha))}.nu .nbt{box-shadow:0 3px 0 color-mix(in srgb,var(--menta) 82%,#000)}
+.p:active,.b:active,.rec button:active,.agc button:active,.nu:active .nbt{transform:translateY(3px);box-shadow:none}
+.ci{display:inline-flex;align-items:center;justify-content:center;gap:9px}.ci>.ic{width:18px;height:18px;flex:none}.p .ic{--olho:var(--verde)}.b .ic{color:var(--verde)}
+.mai{background:var(--menta);color:var(--tinta);border-radius:14px;padding:0 14px;min-height:40px;margin-left:auto}.mai .ic{color:var(--verde)}
+.li b .abr{display:inline-block;vertical-align:-2px;margin-left:6px;transition:transform .25s;transform:rotate(90deg)}.abr .ic{width:13px;height:13px;color:var(--fraca)}.ln.sel .abr{transform:rotate(-90deg)}
+/* celular: Anotar igual aos outros, com um contorno no sinal de mais */
+@media(max-width:899px){#nav .add{background:none;color:var(--tinta)}#nav .add .ic{border:2px solid var(--verde);color:var(--verde);border-radius:9px;padding:3px}}
+/* água */
+.ag{border-radius:26px!important;padding:18px!important;margin:0!important}.hoje .cab:has(+.ag){margin-top:28px}.agt{display:flex;align-items:center;gap:14px}.agt .q{width:48px;height:48px;border-radius:16px;display:grid;place-items:center;background:var(--menta);color:var(--verde);--olho:var(--menta);flex:none}.agt .q .ic{width:28px;height:28px}.agt p b{display:block;font-weight:800;line-height:1.25}.agt small{display:block;color:var(--fraca);font-size:14.500px;margin-top:2px}.agt .agn{font-size:32px;font-weight:900;letter-spacing:-.035em;line-height:1}
+.agb{height:14px;border-radius:8px;background:var(--fundo);overflow:hidden;margin:16px 0}.agb i{display:block;height:100%;border-radius:8px;background:var(--verde);transition:width .5s cubic-bezier(.2,.9,.3,1)}.agm{margin-top:16px}
+.agc{display:grid;grid-template-columns:repeat(auto-fit,minmax(96px,1fr));gap:10px;padding-bottom:3px}.agc button{border:2px solid var(--linha);background:var(--carta);border-radius:18px;padding:11px 6px;min-height:62px;text-align:center;transition:transform .12s}.agc b{display:flex;align-items:center;justify-content:center;gap:5px;font-weight:800;font-size:17px;white-space:nowrap}.agc .ic{width:14px;height:14px;color:var(--verde)}.agc small{display:block;font-size:13px;color:var(--fraca);line-height:1.2;margin-top:2px;overflow-wrap:anywhere}
+.agv{flex:1;text-align:center;font-weight:900;font-size:30px;letter-spacing:-.03em;align-self:center}
+/* tutorial */
+#prep{position:fixed;inset:0;z-index:58;background:#1b7441;color:#fffdf6;display:grid;align-content:center;justify-items:center;gap:22px;padding:28px;text-align:center;animation:prepA .22s ease-out}#prep.sai{opacity:0;transition:opacity .3s}#prep h2{font-size:clamp(24px,6vw,34px);font-weight:900;letter-spacing:-.03em}#prep .agb{width:min(260px,70vw);background:#0c3a20;margin:0}#prep .agb i{background:#ffc93c;width:100%;transform-origin:0 50%;animation:prepB 1.5s cubic-bezier(.4,.1,.3,1) both}.prb{width:min(190px,46vw);animation:prepC .75s ease-in-out infinite}@keyframes prepA{from{opacity:0}}@keyframes prepB{from{transform:scaleX(.04)}}@keyframes prepC{50%{transform:translateY(-10px) rotate(-5deg)}}@media(prefers-reduced-motion:reduce){#prep *{animation:none!important}}
+.tcaras{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:14px 0}.tcaras span{background:var(--carta);border-radius:18px;padding:10px 4px;text-align:center}.tcaras .bicho{width:52px;height:auto;margin:0 auto;display:block}.tcaras small{display:block;font-size:12.500px;font-weight:700;line-height:1.2;margin-top:4px}
+.passo .cx{background:var(--carta)}
+.passo p+.rec,.passo p+.ag{margin-top:14px!important}
+.li b:has(.abr){position:relative;width:fit-content;max-width:100%;padding-right:20px}.li b .abr{position:absolute;right:0;bottom:.12em;margin:0;line-height:1}

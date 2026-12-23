@@ -33,3 +33,5 @@ assert.equal(L.ler('{"vezes":4}').plano.vezes,4);assert(L.ler('{"vezes":9}').err
  const f=new Function('slug',t.match(/^const icR=.*$/m)[0]+';return icR')(slug);
  for(const[n,h,q]of[['Café da manhã','07:30','cafe'],['Lanche da manhã','10:00','lanche'],['Almoço','12:00','comida'],['Lanche da tarde','15:30','lanche'],['Café da tarde','16:00','lanche'],['Jantar','19:00','jantar'],['Janta','20:00','jantar'],['Ceia','22:00','ceia'],['Pré-treino','05:30','lanche'],['Refeição 2','12:30','comida'],['','','cafe']])if(f(n,h)!==q)throw Error('ícone '+n+': '+f(n,h));
  console.log('ícones ok')}
+{const{totA,litro,durS,sonecas}=await import('../site/logica.js');const d={agua:{b:{ml:500},a:{ml:1000},c:null},soneca:{x:{de:'13:00',ate:'14:20'},y:null}};
+ if(totA(d)!==1500||litro(1500)!=='1,5 L'||litro(250)!=='250 ml'||litro(3000)!=='3 L'||sonecas(d).length!==1||durS(sonecas(d)[0][1])!==80||durS({de:'23:50',ate:'00:10'})!==20)throw Error('água ou soneca');console.log('água e soneca ok')}
