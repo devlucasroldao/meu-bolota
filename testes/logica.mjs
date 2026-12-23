@@ -25,3 +25,6 @@ assert.equal(L.ler('{"vezes":4}').plano.vezes,4);assert(L.ler('{"vezes":9}').err
 
 // duas animações com o mesmo nome: a segunda atropela a primeira em silêncio
 {const fs=await import('node:fs'),css=fs.readFileSync(new URL('../site/estilo.css',import.meta.url),'utf8'),n=[...css.matchAll(/@keyframes\s+([\w-]+)/g)].map(x=>x[1]),d=n.filter((x,i)=>n.indexOf(x)!==i);if(d.length)throw Error('animação repetida: '+[...new Set(d)]);console.log('animações ok',n.length)}
+// opções da refeição vindas da IA
+{const L=await import('../site/logica.js'),p=L.ler('{"refeicoes":[{"hora":"07:30","nome":"Café","itens":"2 ovos","outras":["pão com queijo","",5,"iogurte"]},{"hora":"12:00","nome":"Almoço","itens":"arroz"}]}').plano.refeicoes;
+ if(JSON.stringify(p[0].outras)!=='["pão com queijo","iogurte"]'||'outras'in p[1])throw Error('opções: '+JSON.stringify(p));console.log('opções ok')}

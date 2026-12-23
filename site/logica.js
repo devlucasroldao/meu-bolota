@@ -53,7 +53,7 @@ function ler(txt){let j;try{j=JSON.parse(txt.slice(txt.indexOf('{'),txt.lastInde
    else{if(!hora(h[k]))return E('Um horário veio errado: '+String(h[k]).slice(0,20)+'. Precisa ser como 22:00.');o[k]=h[k]}}}}
  if(j.refeicoes){if(!Array.isArray(j.refeicoes)||!j.refeicoes.length||j.refeicoes.length>10)return E('O plano precisa ter de 1 a 10 refeições.');p.refeicoes=[];const v={};
   for(const x of j.refeicoes){const nome=tx(x?.nome,40),itens=tx(x?.itens,300);if(!nome||!hora(x.hora))return E('Uma refeição veio incompleta. Cada uma precisa de hora e nome.');if(v[slug(nome)])return E('Duas refeições têm o mesmo nome: '+nome+'.');v[slug(nome)]=1;
-   p.refeicoes.push({hora:x.hora,nome,itens:itens||'',quando:['treino','aula','sem aula'].includes(x.quando)?x.quando:'sempre'})}}
+   const ou=(Array.isArray(x.outras)?x.outras:[]).map(y=>tx(y,300)).filter(Boolean).slice(0,4);p.refeicoes.push({hora:x.hora,nome,itens:itens||ou.shift()||'',...(ou.length?{outras:ou}:{}),quando:['treino','aula','sem aula'].includes(x.quando)?x.quando:'sempre'})}}
  return Object.keys(p).length?{plano:p}:E('Esse texto não tem nada que o painel use.')}
 function minutos(n){return n.getHours()*60+n.getMinutes()+(key(n)!==todayKey(n)?1440:0)}
 function amanha(days,c,K,T){const A=treino(days,c,add(K,1));if(A.talvez)return'Amanhã você decide se treina.';return A.dia?'Amanhã tem treino '+T.proxLetra+'.':'Amanhã é dia de descansar.'}
