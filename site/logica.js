@@ -90,10 +90,18 @@ function proximo(days,c,n){const K=todayKey(n),m=minutos(n),d=days[K]||{},T=trei
   if(x[3]?d.ref?.[x[3]]?.ok:x[1]==='Treino'?d.treino?.st:d.acordou)continue;
   return{tipo:x[3]?'comida':x[1]==='Treino'?'treino':'acordar',slug:x[3],nome:x[1],itens:x[2],hora:x[0],falta:t-m}}
  return{tipo:'cama',falta:fim-m,hora:b.dormir}}
+// como o dia está indo até agora: o que pesa contra, o que pesa a favor, e o que o Bolota tem a dizer sobre isso
+function astral(days,c,n){const K=todayKey(n),d=days[K]||{},q=contaR(c,d),at=atraso(d.acordou,base(c,K).acordar),f=[];let r=q.fora+q.pulou+q.meio*.25,b=q.sim;
+ if(at>=60){r+=at>=120?2:1;f.push('Você acordou '+dur(at)+' depois. Eu já estava de pé. E olha que nem pé eu tenho.')}else if(d.acordou&&at<=15)b++;
+ for(const[s,x]of Object.entries(d.ref||{}))if(x?.ok&&x.h&&atraso(x.h,(c.refeicoes||REF).find(y=>slug(y.nome)===s)?.hora)>=60)r+=.5;
+ if(q.fora)f.push(q.fora>1?q.fora+' refeições fora do plano. Eu contei nos dedos. Que eu não tenho.':'Uma refeição fora do plano. Tudo bem. Respira. Eu respiro por nós dois.');
+ if(q.pulou)f.push(q.pulou>1?q.pulou+' refeições puladas. Elas te esperaram a tarde toda.':'Você pulou uma refeição. Ela ficou te esperando.');
+ const st=d.treino?.st;b+=(st==='feito'?2:st==='minimo'?1:0)+(ativs(d).length?1:0);if(f.length)f.push('Ainda dá tempo. Uma coisa certa agora e eu paro de chorar.');
+ return{h:r-b>=4?'drama':r-b>=1.5?'preocupado':b-r>=4?'oculos':b-r>=2.5?'feliz':'',f}}
 function humor(days,c,n){const p=proximo(days,c,n),K=todayKey(n),T=treino(days,c,K);
  if(p.tipo==='dormindo')return'dormindo';if(p.tipo==='cama'&&p.falta<=-90)return'acabado';if(p.tipo==='cama'&&p.falta<=60)return'sono';
  if(p.tipo==='comida'&&p.falta<=-45)return'bravo';if(T.dia&&!T.hoje&&minutos(n)>=1200)return'bravo';
- if(p.falta<=30){if(p.tipo==='comida')return'fome';if(p.tipo==='treino')return'foco'}return'acordado'}
+ if(p.falta<=30){if(p.tipo==='comida')return'fome';if(p.tipo==='treino')return'foco'}return astral(days,c,n).h||'acordado'}
 // Como foi o dia, para dar a cara do Bolota. Falta de anotação não vira nota ruim: sem duas áreas anotadas, o dia fica "pouco anotado".
 // como foi a refeição: sim (no plano), meio, fora, pulou ou '' (a pessoa ainda não disse)
 const qualR=(c,s,r)=>{if(!r?.ok)return'';if(r.q)return r.q;const p=(c.refeicoes||REF).find(x=>slug(x.nome)===s);return!r.txt||p&&[p.itens,...(p.outras||[])].includes(r.txt)?'sim':''};
@@ -109,13 +117,14 @@ function dia(days,c,k,hoje){const d=days[k],calc=k=>{const d=days[k];if(!d)retur
   return p.length||num(d.passos)?{p,t,v:p.length?p.reduce((a,b)=>a+b)/p.length:null,forte:st==='feito'&&al.length>0,z,ok:(q=>q.sim+q.meio+q[''])(contaR(c,d)),st,al}:null};
  const a=calc(k);if(!a)return null;const f=(h,n,m)=>({h,n,m,t:a.t});
  if(a.forte)return f('forte','Dia de monstro','Treino e esporte no mesmo dia. Agora descansa, que músculo cresce dormindo.');
- if(k===hoje)return a.st==='feito'||a.ok>=3||a.al.length?f('feliz','Indo bem','Hoje ainda não acabou. Continua assim.'):a.z!=null&&a.z<300?f('acabado','Começou difícil','Você dormiu pouco. Pega leve hoje e deita mais cedo.'):f('acordado','Em andamento','Hoje ainda não acabou. A cara muda conforme você marca.');
+ if(k===hoje){const[Y,M,D]=k.split('-').map(Number),x=astral(days,c,new Date(Y,M-1,D,12)).h;if(x==='drama'||x==='preocupado')a.torto=x}
+ if(k===hoje)return a.torto?f(a.torto,a.torto==='drama'?'Dia de novela':'Dia puxado','Hoje ainda não acabou. Uma coisa certa agora já muda a minha cara.'):a.st==='feito'||a.ok>=3||a.al.length?f('feliz','Indo bem','Hoje ainda não acabou. Continua assim.'):a.z!=null&&a.z<300?f('acabado','Começou difícil','Você dormiu pouco. Pega leve hoje e deita mais cedo.'):f('acordado','Em andamento','Hoje ainda não acabou. A cara muda conforme você marca.');
  if(a.p.length<2)return f('pensativo','Pouco anotado','Faltou anotação para eu saber como foi. Isso não quer dizer que foi ruim.');
  const o=calc(add(k,-1));if(a.v>=.6&&o?.p.length>1&&o.v<.35)return f('oculos','Virou o jogo','O dia anterior foi difícil e você voltou bem.');
  if(a.v>=.85)return f('estrela','Dia perfeito','Deu tudo certo. Guarda esse na memória.');
  if(a.v>=.6)return f('feliz','Dia bom','Mais acertos que tropeços.');
  if(a.v>=.35)return f('acordado','Dia mais ou menos','Deu para o gasto. Uma coisa a mais já muda a cara.');
- if(a.v>=.15)return f('acabado','Dia difícil','Acontece. O próximo começa do zero.');
+ if(a.v>=.15)return f('poca','Dia difícil','Acontece. O próximo começa do zero.');
  return f('caveira','Dia de caveira','Foi o fundo do poço, e passou. Não precisa treinar em dobro nem comer menos para compensar: só volte ao plano.')}
 // Números do período, para a pessoa ver o que vai bem e o que melhorar
 function resumo(days,c,ks,hoje,aberta){const md=l=>l.length?Math.round(l.reduce((a,b)=>a+b)/l.length):null,sn=[],me=[],ps=[];let ok=0,tot=0,tr=0,at=0,reg=0;const qs={sim:0,meio:0,fora:0,pulou:0,'':0};
@@ -129,4 +138,4 @@ function resumo(days,c,ks,hoje,aberta){const md=l=>l.length?Math.round(l.reduce(
   else if(tot)l.push(ok/tot>=.75?{bom:1,t:'Você marcou '+ok+' de '+tot+' refeições.'}:{bom:0,t:'Faltou marcar '+(tot-ok)+' de '+tot+' refeições.'});
   if(alvo&&(tr>=alvo||!aberta))l.push(tr>=alvo?{bom:1,t:'Meta de treinos batida: '+tr+' de '+alvo+'.'}:{bom:0,t:'Treinos feitos: '+tr+' de '+alvo+'.'})}
  return{reg,qs,sono:S,sonoMeta:Mt,ok,tot,treinos:tr,alvo,ativMin:at,passos:md(ps),dicas:l}}
-export{resumo,qualR,contaR,atraso,DS,DL,TR,DEF,REF,slug,pad,key,add,dow,min,hm,dur,cama,todayKey,conf,sono,base,treino,agenda,num,br,ativs,aguas,totA,litro,sonecas,durS,atxt,somas,ler,minutos,amanha,avisos,modoDe,proximo,humor,dia,COMECO,migra,milhar};
+export{resumo,astral,qualR,contaR,atraso,DS,DL,TR,DEF,REF,slug,pad,key,add,dow,min,hm,dur,cama,todayKey,conf,sono,base,treino,agenda,num,br,ativs,aguas,totA,litro,sonecas,durS,atxt,somas,ler,minutos,amanha,avisos,modoDe,proximo,humor,dia,COMECO,migra,milhar};

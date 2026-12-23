@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="docs/bolota.gif" alt="O Bolota mudando de cara: feliz, com fome, bravo, treinando, de caveira, de óculos e dormindo" width="620">
+<img src="docs/bolota.gif" alt="O Bolota mudando de cara: feliz, com fome, preocupado, dramático, treinando, suado, de óculos, congelado, rindo e dormindo" width="620">
 
 # Meu Bolota
 
@@ -12,15 +12,18 @@ De graça, em português, no celular e no computador.
 
 </div>
 
+> **Versão 2.** O Bolota foi redesenhado do zero: corpo de gominha, traço tremido, cor que muda com o humor e 30 caras. A [primeira versão](#primeira-versão) está guardada aqui embaixo.
+>
 > Projeto aberto e em construção. Funciona hoje, muda toda semana, e aceita ajuda.
 
-<img src="docs/telas.webp" alt="Quatro telas do app: o dia de hoje, anotar o sono, a semana e o plano">
+<img src="docs/telas.webp" alt="Quatro telas do app: um dia difícil, o treino marcado, a semana e os chapéus">
 
 ## O que ele faz
 
 - **Mostra o próximo passo.** Comer, treinar ou dormir, com a hora. Fez, tocou, acabou.
 - **Perdoa.** Marcou errado? Desfaz. Esqueceu ontem? Marca hoje.
 - **Conta como foi cada dia.** A cara do Bolota muda conforme você dormiu, comeu e treinou. Falta de anotação não vira nota ruim.
+- **Vive o dia com você.** Acordou tarde e pulou o lanche? Ele entra em crise. Treinou? Sua junto. Sumiu por uns dias? Congela, e você quebra o gelo no toque.
 - **Chama na hora certa.** Avisos no celular, inclusive no iPhone, depois de instalar o app na Tela de Início.
 - **Conversa com a sua IA.** Gera um resumo para você colar no ChatGPT, Claude ou Gemini, e aceita de volta um plano pronto.
 - **Troca de chapéu.** Tem panela. Tem pato. Não tem motivo.
@@ -35,7 +38,8 @@ JavaScript puro, sem framework e sem etapa de build. O que está em `site/` é o
 | --- | --- |
 | Telas e ações | `site/app.js` |
 | Regras do dia, treino e avisos | `site/logica.js` |
-| O mascote, os chapéus e os ícones, tudo em SVG | `site/bicho.js` |
+| O mascote: caras, cores e chapéus, desenhados por código | `site/mascote.js` |
+| Ícones e falas do Bolota | `site/bicho.js` |
 | Funcionar sem internet | `site/sw.js` |
 | Banco, contas e permissões | `supabase/*.sql` |
 | Envio dos avisos | `supabase/functions/avisos/` |
@@ -66,6 +70,21 @@ Para mexer no código:
 - Mudou algo em `site/`? Aumente o número em `C`, no `site/sw.js`, para todo mundo receber a versão nova.
 - `supabase/functions/avisos/index.ts` tem uma cópia das regras de `site/logica.js`. Mudou uma, mude a outra.
 - Texto do app é curto e em português simples.
+
+## Primeira versão
+
+Foi assim que o Bolota nasceu: contorno grosso, cor lisa e rabinho.
+
+<img src="docs/v1/bolota.gif" alt="O Bolota da primeira versão, com contorno preto, mudando de cara e de chapéu" width="420">
+
+<details>
+<summary>Telas da primeira versão</summary>
+
+<img src="docs/v1/telas.webp" alt="Quatro telas da primeira versão: o dia de hoje, anotar o sono, a semana e o plano">
+
+</details>
+
+O código completo está na marca [`v1`](../../tree/v1). Para voltar no tempo: `git checkout v1`.
 
 ## Quem fez
 
