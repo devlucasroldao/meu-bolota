@@ -368,3 +368,6 @@ html,#tela,.hoje>section:last-child,#folha,#folha .fb{scrollbar-width:none!impor
 .passo .cx{background:var(--carta)}
 .passo p+.rec,.passo p+.ag{margin-top:14px!important}
 .li b:has(.abr){position:relative;width:fit-content;max-width:100%;padding-right:20px}.li b .abr{position:absolute;right:0;bottom:.12em;margin:0;line-height:1}
+
+/* quanto o Bolota insiste */
+.niv{display:grid;gap:10px}.niv button{display:grid;grid-template-columns:30px minmax(0,1fr) auto;gap:12px;align-items:center;text-align:left;background:var(--carta);border:2px solid var(--linha);border-radius:22px;padding:14px;box-shadow:0 3px 0 var(--linha)}.niv button:active{transform:translateY(3px);box-shadow:none}.niv i{width:28px;height:28px;border-radius:50%;border:3px solid var(--fraca);display:grid;place-items:center}.niv i .ic{width:15px;height:15px;opacity:0;color:var(--no-verde)}.niv b{display:block;font-size:17px;font-weight:800}.niv small{display:block;color:var(--fraca);font-size:14px;line-height:1.35;margin-top:2px}.niv em{font-style:normal;font-weight:700;font-size:13px;color:var(--fraca);text-align:right;max-width:60px;line-height:1.25}.niv [aria-checked=true]{border-color:var(--verde);background:var(--menta)}.niv [aria-checked=true] i{background:var(--verde);border-color:var(--verde)}.niv [aria-checked=true] i .ic{opacity:1}

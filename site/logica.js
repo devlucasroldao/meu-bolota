@@ -62,14 +62,26 @@ function ler(txt){let j;try{j=JSON.parse(txt.slice(txt.indexOf('{'),txt.lastInde
  return Object.keys(p).length?{plano:p}:E('Esse texto não tem nada que o painel use.')}
 function minutos(n){return n.getHours()*60+n.getMinutes()+(key(n)!==todayKey(n)?1440:0)}
 function amanha(days,c,K,T){const A=treino(days,c,add(K,1));if(A.talvez)return'Amanhã você decide se treina.';return A.dia?'Amanhã tem treino '+T.proxLetra+'.':'Amanhã é dia de descansar.'}
-function avisos(days,c,n){const K=todayKey(n),m=minutos(n),d=days[K]||{},T=treino(days,c,K),b=base(c,K),p={cama:true,comida:true,treino:true,...c.avisos},l=[],am=amanha(days,c,K,T);
- const por=(q,t,tipo,titulo,corpo)=>{if(p[q]&&m>=t&&m-t<4)l.push({dia:K,tipo,titulo,corpo})};
- const deitou=!!days[add(K,1)]?.dormiu;if(!deitou)por('cama',cama(b)-10,'cama','A cama está te chamando','Faltam 10 minutos. '+am);
- if(!deitou)por('cama',cama(b)+90,'acabado','Olha o meu estado','Já passou 1h30 da hora de dormir. Larga o celular, vai.');
- for(const x of agenda(c,K,T.dia)){if(x[3]&&!d.ref?.[x[3]]?.ok)por('comida',min(x[0]),'r-'+x[3],x[1]+': ouvi dizer que tem comida',x[2]);
-  if(x[1]==='Treino'&&!d.treino?.st)por('treino',min(x[0]),'treino','Hora do treino '+T.letra+'. Bora?',T.pouco?'Você dormiu pouco. Vale trocar por uma caminhada de 20 min.':(c.treinos?.[T.letra]||TR[T.letra]))}
+function avisos(days,c,n){const K=todayKey(n),m=minutos(n),d=days[K]||{},T=treino(days,c,K),b=base(c,K),p={cama:true,comida:true,treino:true,agua:true,...c.avisos},l=[],am=amanha(days,c,K,T);
+ // nivel: pouco avisa na hora; medio também cobra uma vez; muito avisa antes, na hora e cobra duas vezes
+ const N={pouco:0,medio:1,muito:2}[c.avisos?.nivel]??1,fr=a=>a[dow(K)%a.length],por=(q,t,tipo,titulo,corpo)=>{if(p[q]&&m>=t&&m-t<4)l.push({dia:K,tipo,titulo,corpo})};
+ if(days[add(K,1)]?.dormiu||Object.values(d.soneca||{}).some(x=>x?.de&&!x.ate&&(m-min(x.de)+1440)%1440<300))return l;
+ if(N>1)por('cama',cama(b)-60,'cama-antes','Falta 1 hora para a cama','Vai desacelerando. Eu já estou bocejando.');
+ por('cama',cama(b)-10,'cama','A cama está te chamando','Faltam 10 minutos. '+am);
+ if(N>1)por('cama',cama(b)+30,'cama-30','Você ainda está aí?','Já passou meia hora. O celular fica, você vai.');
+ if(N)por('cama',cama(b)+90,'acabado','Olha o meu estado','Já passou 1h30 da hora de dormir. Larga o celular, vai.');
+ for(const x of agenda(c,K,T.dia)){const t=min(x[0]);if(x[3]&&!d.ref?.[x[3]]?.ok){const s='r-'+x[3];
+   if(N>1)por('comida',t-30,s+'-antes',x[1]+fr([': em 30 minutos sai a boia',': falta meia hora',': já vai preparando']),x[2]);
+   por('comida',t,s,x[1]+': ouvi dizer que tem comida',x[2]);
+   if(N)por('comida',t+20,s+'-20',x[1]+fr([': vai ou não vai?',': e aí, já comeu?',': estou esperando']),'Se já comeu, marca aqui. Se não, corre que esfria.');
+   if(N>1)por('comida',t+60,s+'-60',x[1]+fr([': passou 1 hora',': não esqueci não']),'Comeu outra coisa? Também conta. Só me fala.')}
+  if(x[1]==='Treino'&&!d.treino?.st){if(N>1)por('treino',t-30,'treino-antes','Treino '+T.letra+' em 30 minutos','Separa a roupa e enche a garrafa.');
+   por('treino',t,'treino','Hora do treino '+T.letra+'. Bora?',T.pouco?'Você dormiu pouco. Vale trocar por uma caminhada de 20 min.':(c.treinos?.[T.letra]||TR[T.letra]));
+   if(N>1)por('treino',t+60,'treino-60','Treinou?','Se foi, marca aqui. Se não, ainda dá tempo.')}}
  if(T.talvez)por('treino',min(b.acordar)+40,'talvez','Vai treinar hoje?',T.resta===1?'Falta 1 treino nesta semana.':'Faltam '+T.resta+' treinos nesta semana.');
- if(T.dia&&!d.treino?.st)por('treino',1200,'cobra','E o treino, saiu?','Se não deu, 10 minutos já contam. O treino passa para outro dia.');
+ if(N&&T.dia&&!d.treino?.st)por('treino',1200,'cobra','E o treino, saiu?','Se não deu, 10 minutos já contam. O treino passa para outro dia.');
+ const M=c.agua?.meta||0;if(M>0){const L=q=>q>=1000?String(Math.round(q/10)/100).replace('.',',')+' L':q+' ml',a=min(b.acordar)+60,z=cama(b)-90,q=Object.values(d.agua||{}).reduce((s,x)=>s+(x?.ml>0?x.ml:0),0);
+  for(const t of N>1?Array.from({length:12},(_,i)=>a+i*120).filter(t=>t<=z):N?[630,870,1050].filter(t=>t>=a&&t<=z):[900])if(q<M*Math.min(1,(t-a+90)/(z-a+90))*(N?1:.6))por('agua',t,'agua-'+t,fr(['Hora de um gole','Glub, glub?','Cadê a garrafa?']),q?'Foram '+L(q)+' de '+L(M)+'. Faltam '+L(M-q)+'.':'Você ainda não anotou água hoje. A meta é '+L(M)+'.')}
  return l}
 function proximo(days,c,n){const K=todayKey(n),m=minutos(n),d=days[K]||{},T=treino(days,c,K),b=base(c,K),fim=cama(b);
  if(m<min(b.acordar)-60)return{tipo:'dormindo',falta:min(b.acordar)-m,hora:b.acordar};
