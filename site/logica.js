@@ -24,7 +24,7 @@ function treino(days,c,k){
  let prox=add(k,1);for(let i=0;i<13&&!treina(prox);i++)prox=add(prox,1);
  return{seg,wk,feitos,meta,letra,hoje,dia:treina(k),repo:treina(k)&&!base(c,k).plan,prox,proxLetra:hoje?.st==='feito'?nx(letra):letra,pouco:(sono(days[k])??999)<300}}
 function agenda(c,k,tr){const b=base(c,k),a=[];
- a.push([b.acordar,'Acordar','Água e creatina']);
+ a.push([b.acordar,'Acordar',c.aoAcordar??'Água e creatina']);
  if(tr)a.push([b.pos?hm(min(b.acordar)+15):hm(min(b.acordar)+40),'Treino','']);
  for(const x of c.refeicoes||REF){const q=x.quando;if(q==='treino'&&(!tr||b.pos)||q==='aula'&&!b.aula||q==='sem aula'&&b.aula)continue;a.push([x.hora,x.nome,x.itens,slug(x.nome)])}
  a.push([b.dormir,'Dormir','']);const o=x=>x[1]==='Dormir'?cama(b):min(x[0]);return a.sort((x,y)=>o(x)-o(y))}
@@ -34,6 +34,11 @@ const ativs=d=>Object.entries(d?.ativ||{}).filter(x=>x[1]).sort((a,b)=>a[0]<b[0]
 const atxt=a=>[a.dist?br(a.dist)+' '+a.un:'',a.min?dur(Math.round(a.min)):'',a.dist&&a.min&&a.un==='km'?'média de '+br(Math.round(a.dist/a.min*600)/10)+' km/h':'',a.nota].filter(Boolean).join(', ');
 function somas(days,wk){const o={};for(const k of wk)for(const[,a]of ativs(days[k])){const t=o[a.tipo]??={dist:0,min:0,un:a.un};t.dist+=a.dist||0;t.min+=a.min||0}return Object.entries(o).map(([n,t])=>n+': '+([t.dist?br(t.dist)+' '+t.un:'',t.min?dur(Math.round(t.min)):''].filter(Boolean).join(' em ')||'feito'))}
 const hora=t=>typeof t==='string'&&/^([01]\d|2[0-3]):[0-5]\d$/.test(t);
+// ponto de partida de quem cria conta agora
+const COMECO={v:2,modo:'ferias',aoAcordar:'Um copo de água',treinos:TR,horarios:{ferias:{acordar:'07:00',dormir:'23:00',dias:[1,3,5]},faculdade:{acordar:'07:00',dormir:'23:00',acordarAula:'07:30',dormirAula:'23:45',dias:[2,4,6],aulas:[1,2,3]}},refeicoes:[['08:00','Café da manhã'],['12:30','Almoço'],['16:00','Lanche da tarde'],['20:00','Jantar']].map(([hora,nome])=>({hora,nome,itens:'',quando:'sempre'}))};
+// contas antigas: grava no perfil o plano que antes vinha pronto no código, para poder ser editado
+const migra=c=>({v:2,aoAcordar:'Água e creatina',treinos:{...TR,...c.treinos},horarios:{ferias:conf(c,'ferias'),faculdade:conf(c,'faculdade')},refeicoes:c.refeicoes||REF});
+const milhar=t=>{const x=String(t??'').replace(/\D/g,'').slice(0,6);return x?(+x).toLocaleString('pt-BR'):''};
 function ler(txt){let j;try{j=JSON.parse(txt.slice(txt.indexOf('{'),txt.lastIndexOf('}')+1))}catch{return{erro:'Não achei um plano nesse texto. Copie a resposta inteira da IA e cole de novo.'}}
  const p={},E=e=>({erro:e}),tx=(v,n)=>typeof v==='string'&&v.trim()?v.trim().slice(0,n):null;
  if(j.metaProteina!=null){if(!(j.metaProteina>=30&&j.metaProteina<=300))return E('A meta de proteína veio fora do normal. Peça para a IA corrigir.');p.metaProteina=Math.round(j.metaProteina)}
@@ -43,8 +48,8 @@ function ler(txt){let j;try{j=JSON.parse(txt.slice(txt.indexOf('{'),txt.lastInde
   for(const k of Object.keys(DEF[m])){if(h[k]==null)continue;if(Array.isArray(DEF[m][k])){if(!Array.isArray(h[k])||h[k].some(x=>!Number.isInteger(x)||x<0||x>6)||k==='dias'&&!h[k].length)return E('Os dias da semana vieram errados. Peça para a IA usar números de 0 a 6.');o[k]=[...new Set(h[k])]}
    else{if(!hora(h[k]))return E('Um horário veio errado: '+String(h[k]).slice(0,20)+'. Precisa ser como 22:00.');o[k]=h[k]}}}}
  if(j.refeicoes){if(!Array.isArray(j.refeicoes)||!j.refeicoes.length||j.refeicoes.length>10)return E('O plano precisa ter de 1 a 10 refeições.');p.refeicoes=[];const v={};
-  for(const x of j.refeicoes){const nome=tx(x?.nome,40),itens=tx(x?.itens,300);if(!nome||!itens||!hora(x.hora))return E('Uma refeição veio incompleta. Cada uma precisa de hora, nome e itens.');if(v[slug(nome)])return E('Duas refeições têm o mesmo nome: '+nome+'.');v[slug(nome)]=1;
-   p.refeicoes.push({hora:x.hora,nome,itens,quando:['treino','aula','sem aula'].includes(x.quando)?x.quando:'sempre'})}}
+  for(const x of j.refeicoes){const nome=tx(x?.nome,40),itens=tx(x?.itens,300);if(!nome||!hora(x.hora))return E('Uma refeição veio incompleta. Cada uma precisa de hora e nome.');if(v[slug(nome)])return E('Duas refeições têm o mesmo nome: '+nome+'.');v[slug(nome)]=1;
+   p.refeicoes.push({hora:x.hora,nome,itens:itens||'',quando:['treino','aula','sem aula'].includes(x.quando)?x.quando:'sempre'})}}
  return Object.keys(p).length?{plano:p}:E('Esse texto não tem nada que o painel use.')}
 function minutos(n){return n.getHours()*60+n.getMinutes()+(key(n)!==todayKey(n)?1440:0)}
 function amanha(days,c,K,T){return treino(days,c,add(K,1)).dia?'Amanhã tem treino '+T.proxLetra+'.':'Amanhã é dia de descansar.'}
@@ -69,4 +74,4 @@ function humor(days,c,n){const p=proximo(days,c,n),K=todayKey(n),T=treino(days,c
  if(p.falta<=30){if(p.tipo==='comida')return'fome';if(p.tipo==='treino')return'foco'}return'acordado'}
 function rosto(d){if(!d)return null;const z=sono(d),r=Object.values(d.ref||{}).filter(x=>x?.ok).length;
  if(d.treino?.st==='feito'||ativs(d).length||r>=3)return'feliz';if(z!=null&&z<300)return'acabado';if(d.treino?.st||r||z!=null)return'acordado';return null}
-export{DS,DL,TR,DEF,REF,slug,pad,key,add,dow,min,hm,dur,cama,todayKey,conf,sono,base,treino,agenda,num,br,ativs,atxt,somas,ler,minutos,amanha,avisos,modoDe,proximo,humor,rosto};
+export{DS,DL,TR,DEF,REF,slug,pad,key,add,dow,min,hm,dur,cama,todayKey,conf,sono,base,treino,agenda,num,br,ativs,atxt,somas,ler,minutos,amanha,avisos,modoDe,proximo,humor,rosto,COMECO,migra,milhar};

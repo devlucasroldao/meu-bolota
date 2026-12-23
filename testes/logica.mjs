@@ -7,4 +7,7 @@ const N={modo:'ferias',horarios:{ferias:{dormir:'00:30'}}};assert.equal(L.avisos
 assert.equal(L.avisos({},F,D(22,23,31))[0].tipo,'acabado');
 const h=(d,H,M)=>L.humor({},F,D(d,H,M));assert.equal(h(22,4,0),'dormindo');assert.equal(h(22,7,40),'fome');assert.equal(h(22,13,10),'bravo');assert.equal(h(22,21,20),'sono');assert.equal(h(23,0,10),'acabado');
 const E={modo:'faculdade',aulasDe:'2027-02-22',aulasAte:'2027-07-01'};assert.equal(L.modoDe(E,'2026-12-22'),'ferias');assert.equal(L.modoDe(E,'2027-03-01'),'faculdade');assert.equal(L.modoDe(E,'2027-07-02'),'ferias');assert.equal(L.modoDe({modo:'faculdade'},'2026-12-22'),'faculdade');
-assert(L.ler('{"aulasDe":"22/02/2027"}').erro);assert.equal(L.ler('{"aulasDe":"2027-02-22"}').plano.aulasDe,'2027-02-22');console.log('logica ok');
+assert(L.ler('{"aulasDe":"22/02/2027"}').erro);assert.equal(L.ler('{"aulasDe":"2027-02-22"}').plano.aulasDe,'2027-02-22');
+assert.equal(L.milhar('7400'),'7.400');assert.equal(L.milhar('7.400,'),'7.400');assert.equal(L.milhar('abc'),'');
+const M={...F,...L.migra(F)};for(let i=0;i<1440;i+=5)assert.deepEqual(L.avisos({},M,D(22,0,i)),L.avisos({},F,D(22,0,i)));
+const N0={...L.COMECO,horarios:{ferias:{...L.COMECO.horarios.ferias,dias:[]}}};assert.equal(L.treino({},N0,'2026-12-22').dia,false);assert(L.humor({},N0,D(22,12,40)));console.log('logica ok');
