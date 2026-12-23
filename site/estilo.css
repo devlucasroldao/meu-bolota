@@ -387,3 +387,8 @@ html,#tela,.hoje>section:last-child,#folha,#folha .fb{scrollbar-width:none!impor
 #st button{flex:none}#st span{min-width:0}@media(max-width:899px){.hoje .li{gap:11px}#st{padding-right:10px}}
 .longe #tela .bicho,.longe #tela .bicho *{animation-play-state:paused!important}
 .pausa .li .ic{animation:none!important}.pausa .ln{transition:none!important}
+
+/* ações da refeição: verde claro escreve outra coisa, amarelo pula, tracejado muda o plano */
+.b.bo{background:var(--menta);border-color:color-mix(in srgb,var(--verde) 45%,var(--menta));--bd:color-mix(in srgb,var(--verde) 45%,var(--menta))}
+.b.bn{background:color-mix(in srgb,var(--amarelo) 34%,var(--carta));border-color:color-mix(in srgb,var(--amarelo) 80%,var(--carta));--bd:color-mix(in srgb,var(--amarelo) 72%,#000)}.b.bn .ic{color:var(--tinta)}
+.b.bm{background:none;border:2px dashed var(--fraca);box-shadow:none}.b.bm .ic{color:var(--fraca)}
