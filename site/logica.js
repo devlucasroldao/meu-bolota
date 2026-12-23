@@ -18,9 +18,12 @@ function treino(days,c,k){
  const seg=add(k,-((dow(k)+6)%7)),wk=[...Array(7)].map((_,i)=>add(seg,i)),t=x=>days[x]?.treino;
  const feitos=wk.filter(x=>t(x)?.st==='feito').length;
  const last=Object.keys(days).filter(x=>x<k&&t(x)?.st==='feito').sort().pop();
- const nx=l=>({A:'B',B:'C',C:'A'})[l]||'A',hoje=t(k)?.st?t(k):null,letra=hoje?.letra||nx(last&&t(last).letra),meta=c&&base(c,k).f.dias.length;
+ const nx=l=>({A:'B',B:'C',C:'A'})[l]||'A',hoje=t(k)?.st?t(k):null,letra=hoje?.letra||nx(last&&t(last).letra),vz=c?.vezes||0,meta=vz||c&&base(c,k).f.dias.length;
  const falta=x=>wk.filter(y=>y<x&&['nao','minimo'].includes(t(y)?.st)&&base(c,y).plan).length-wk.filter(y=>y<x&&t(y)?.st==='feito'&&!base(c,y).plan).length;
  const treina=x=>{const b=base(c,x);return b.plan||(wk.includes(x)&&b.w!==0&&!b.pos&&falta(x)>0)};
+ if(vz){ // dias que variam: a pessoa decide no dia, até bater a meta da semana
+  const antes=wk.filter(x=>x<k&&t(x)?.st==='feito').length,resta=vz-antes,dias=7-((dow(k)+6)%7),folga=resta<dias,vai=days[k]?.vai;
+  return{seg,wk,feitos,meta,letra,hoje,resta,talvez:resta>0&&folga&&vai==null&&!hoje,dia:resta>0&&(vai===true||!folga&&vai!==false),repo:false,prox:vz>feitos&&dias>1?add(k,1):add(seg,7),proxLetra:hoje?.st==='feito'?nx(letra):letra,pouco:(sono(days[k])??999)<300}}
  let prox=add(k,1);for(let i=0;i<13&&!treina(prox);i++)prox=add(prox,1);
  return{seg,wk,feitos,meta,letra,hoje,dia:treina(k),repo:treina(k)&&!base(c,k).plan,prox,proxLetra:hoje?.st==='feito'?nx(letra):letra,pouco:(sono(days[k])??999)<300}}
 function agenda(c,k,tr){const b=base(c,k),a=[];
@@ -42,6 +45,7 @@ const milhar=t=>{const x=String(t??'').replace(/\D/g,'').slice(0,6);return x?(+x
 function ler(txt){let j;try{j=JSON.parse(txt.slice(txt.indexOf('{'),txt.lastIndexOf('}')+1))}catch{return{erro:'Não achei um plano nesse texto. Copie a resposta inteira da IA e cole de novo.'}}
  const p={},E=e=>({erro:e}),tx=(v,n)=>typeof v==='string'&&v.trim()?v.trim().slice(0,n):null;
  if(j.metaProteina!=null){if(!(j.metaProteina>=30&&j.metaProteina<=300))return E('A meta de proteína veio fora do normal. Peça para a IA corrigir.');p.metaProteina=Math.round(j.metaProteina)}
+ if(j.vezes!=null){if(!Number.isInteger(j.vezes)||j.vezes<0||j.vezes>7)return E('O número de treinos por semana veio errado. Precisa ser de 0 a 7.');p.vezes=j.vezes}
  for(const k of['aulasDe','aulasAte'])if(j[k]!=null){if(j[k]!==''&&!/^\d{4}-\d{2}-\d{2}$/.test(j[k]))return E('A data das aulas veio errada. Precisa ser como 2027-02-22.');p[k]=j[k]}
  if(j.treinos){p.treinos={};for(const l of'ABC'){const v=tx(j.treinos[l],200);if(v)p.treinos[l]=v}}
  if(j.horarios){p.horarios={};for(const m of['ferias','faculdade']){const h=j.horarios[m];if(!h)continue;const o=p.horarios[m]={};
@@ -52,13 +56,14 @@ function ler(txt){let j;try{j=JSON.parse(txt.slice(txt.indexOf('{'),txt.lastInde
    p.refeicoes.push({hora:x.hora,nome,itens:itens||'',quando:['treino','aula','sem aula'].includes(x.quando)?x.quando:'sempre'})}}
  return Object.keys(p).length?{plano:p}:E('Esse texto não tem nada que o painel use.')}
 function minutos(n){return n.getHours()*60+n.getMinutes()+(key(n)!==todayKey(n)?1440:0)}
-function amanha(days,c,K,T){return treino(days,c,add(K,1)).dia?'Amanhã tem treino '+T.proxLetra+'.':'Amanhã é dia de descansar.'}
+function amanha(days,c,K,T){const A=treino(days,c,add(K,1));if(A.talvez)return'Amanhã você decide se treina.';return A.dia?'Amanhã tem treino '+T.proxLetra+'.':'Amanhã é dia de descansar.'}
 function avisos(days,c,n){const K=todayKey(n),m=minutos(n),d=days[K]||{},T=treino(days,c,K),b=base(c,K),p={cama:true,comida:true,treino:true,...c.avisos},l=[],am=amanha(days,c,K,T);
  const por=(q,t,tipo,titulo,corpo)=>{if(p[q]&&m>=t&&m-t<4)l.push({dia:K,tipo,titulo,corpo})};
  por('cama',cama(b)-10,'cama','A cama está te chamando','Faltam 10 minutos. '+am);
  por('cama',cama(b)+90,'acabado','Olha o meu estado','Já passou 1h30 da hora de dormir. Larga o celular, vai.');
  for(const x of agenda(c,K,T.dia)){if(x[3]&&!d.ref?.[x[3]]?.ok)por('comida',min(x[0]),'r-'+x[3],x[1]+': ouvi dizer que tem comida',x[2]);
   if(x[1]==='Treino'&&!d.treino?.st)por('treino',min(x[0]),'treino','Hora do treino '+T.letra+'. Bora?',T.pouco?'Você dormiu pouco. Vale trocar por uma caminhada de 20 min.':(c.treinos?.[T.letra]||TR[T.letra]))}
+ if(T.talvez)por('treino',min(b.acordar)+40,'talvez','Vai treinar hoje?',T.resta===1?'Falta 1 treino nesta semana.':'Faltam '+T.resta+' treinos nesta semana.');
  if(T.dia&&!d.treino?.st)por('treino',1200,'cobra','E o treino, saiu?','Se não deu, 10 minutos já contam. O treino passa para outro dia.');
  return l}
 function proximo(days,c,n){const K=todayKey(n),m=minutos(n),d=days[K]||{},T=treino(days,c,K),b=base(c,K),fim=cama(b);

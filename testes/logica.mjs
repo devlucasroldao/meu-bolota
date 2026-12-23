@@ -10,4 +10,9 @@ const E={modo:'faculdade',aulasDe:'2027-02-22',aulasAte:'2027-07-01'};assert.equ
 assert(L.ler('{"aulasDe":"22/02/2027"}').erro);assert.equal(L.ler('{"aulasDe":"2027-02-22"}').plano.aulasDe,'2027-02-22');
 assert.equal(L.milhar('7400'),'7.400');assert.equal(L.milhar('7.400,'),'7.400');assert.equal(L.milhar('abc'),'');
 const M={...F,...L.migra(F)};for(let i=0;i<1440;i+=5)assert.deepEqual(L.avisos({},M,D(22,0,i)),L.avisos({},F,D(22,0,i)));
-const N0={...L.COMECO,horarios:{ferias:{...L.COMECO.horarios.ferias,dias:[]}}};assert.equal(L.treino({},N0,'2026-12-22').dia,false);assert(L.humor({},N0,D(22,12,40)));console.log('logica ok');
+const N0={...L.COMECO,horarios:{ferias:{...L.COMECO.horarios.ferias,dias:[]}}};assert.equal(L.treino({},N0,'2026-12-22').dia,false);assert(L.humor({},N0,D(22,12,40)));
+// treino em dias que variam (22/12/2026 é terça)
+const X={...F,vezes:3},tx=(dd,k)=>L.treino(dd,X,k),fe={treino:{st:'feito',letra:'A'}};assert(tx({},'2026-12-22').talvez);assert(!tx({},'2026-12-22').dia);assert(tx({'2026-12-22':{vai:true}},'2026-12-22').dia);assert(!tx({'2026-12-22':{vai:false}},'2026-12-22').talvez);
+assert(tx({},'2026-12-25').dia);assert(!tx({},'2026-12-25').talvez);assert.equal(tx({'2026-12-21':fe,'2026-12-22':fe,'2026-12-23':fe},'2026-12-24').dia,false);
+assert.equal(L.avisos({},X,D(22,6,0)).find(a=>a.tipo==='talvez').titulo,'Vai treinar hoje?');assert(!L.avisos({'2026-12-22':{vai:false}},X,D(22,6,0)).some(a=>a.tipo==='talvez'));assert(!L.avisos({},X,D(22,20,0)).some(a=>a.tipo==='cobra'));
+assert.equal(L.ler('{"vezes":4}').plano.vezes,4);assert(L.ler('{"vezes":9}').erro);console.log('logica ok');
