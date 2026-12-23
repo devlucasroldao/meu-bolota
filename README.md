@@ -20,9 +20,9 @@ De graça, em português, no celular e no computador.
 
 ## Experimente antes de criar conta
 
-Na [página de apresentação](https://meubolota.vercel.app/conheca) dá para viver um dia com o Bolota em cinco toques, provar os chapéus e ver as 30 caras.
+Na [página de apresentação](https://meubolota.vercel.app/conheca) dá para viver um dia inteiro com o Bolota em cinco toques. Ele acompanha você pela página, trocando de cara e de chapéu.
 
-<a href="https://meubolota.vercel.app/conheca"><img src="docs/pagina.webp" alt="Página de apresentação: a frase Você esquece de comer, ele faz drama, e o Bolota reagindo na hora do almoço" width="720"></a>
+<a href="https://meubolota.vercel.app/conheca"><img src="docs/pagina.webp" alt="Página de apresentação: a frase Você esquece de comer, ele faz drama, e um celular de teste com o Bolota reagindo ao dia" width="720"></a>
 
 ## O que ele faz
 
