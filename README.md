@@ -84,7 +84,7 @@ Foi assim que o Bolota nasceu: contorno grosso, cor lisa e rabinho.
 
 </details>
 
-O código completo está na marca [`v1`](../../tree/v1). Para voltar no tempo: `git checkout v1`.
+O código completo está no ramo [`primeira-versao`](../../tree/primeira-versao). Para voltar no tempo: `git checkout primeira-versao`.
 
 ## Quem fez
 
