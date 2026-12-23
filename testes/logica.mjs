@@ -1,6 +1,6 @@
 import assert from'assert';import*as L from'../site/logica.js';const F={modo:'ferias'},D=(d,h,m)=>new Date(2026,11,d,h,m);
-let a=L.avisos({},F,D(22,21,51));assert.equal(a[0].titulo,'A cama está te chamando');assert(/treino A/.test(a[0].corpo));assert.equal(L.avisos({},F,D(22,21,55)).length,0);
-assert.equal(L.avisos({},F,D(22,12,0))[0].titulo,'Almoço: ouvi dizer que tem comida');assert.equal(L.avisos({'2026-12-22':{ref:{almoco:{ok:true}}}},F,D(22,12,0)).length,0);
+let a=L.avisos({},F,D(22,21,51));assert.equal(a[0].tipo,'cama');assert(/treino A/.test(a[0].corpo));assert.equal(L.avisos({},F,D(22,21,55)).length,0);
+assert.equal(L.avisos({},F,D(22,12,0))[0].tipo,'r-almoco');assert.equal(L.avisos({'2026-12-22':{ref:{almoco:{ok:true}}}},F,D(22,12,0)).length,0);
 assert.equal(L.avisos({},F,D(22,20,0))[0].tipo,'cobra');assert.equal(L.avisos({'2026-12-22':{treino:{st:'feito',letra:'A'}}},F,D(22,20,0)).length,0);
 assert.equal(L.avisos({},{...F,avisos:{cama:false}},D(22,21,51)).length,0);
 const N={modo:'ferias',horarios:{ferias:{dormir:'00:30'}}};assert.equal(L.avisos({},N,D(23,0,20))[0].dia,'2026-12-22');assert.equal(L.agenda(N,'2026-12-22',true).at(-1)[1],'Dormir');
@@ -14,7 +14,7 @@ const N0={...L.COMECO,horarios:{ferias:{...L.COMECO.horarios.ferias,dias:[]}}};a
 // treino em dias que variam (22/12/2026 é terça)
 const X={...F,vezes:3},tx=(dd,k)=>L.treino(dd,X,k),fe={treino:{st:'feito',letra:'A'}};assert(tx({},'2026-12-22').talvez);assert(!tx({},'2026-12-22').dia);assert(tx({'2026-12-22':{vai:true}},'2026-12-22').dia);assert(!tx({'2026-12-22':{vai:false}},'2026-12-22').talvez);
 assert(tx({},'2026-12-25').dia);assert(!tx({},'2026-12-25').talvez);assert.equal(tx({'2026-12-21':fe,'2026-12-22':fe,'2026-12-23':fe},'2026-12-24').dia,false);
-assert.equal(L.avisos({},X,D(22,6,0)).find(a=>a.tipo==='talvez').titulo,'Vai treinar hoje?');assert(!L.avisos({'2026-12-22':{vai:false}},X,D(22,6,0)).some(a=>a.tipo==='talvez'));assert(!L.avisos({},X,D(22,20,0)).some(a=>a.tipo==='cobra'));
+assert.equal(L.avisos({},X,D(22,6,0)).find(a=>a.tipo==='talvez').tipo,'talvez');assert(!L.avisos({'2026-12-22':{vai:false}},X,D(22,6,0)).some(a=>a.tipo==='talvez'));assert(!L.avisos({},X,D(22,20,0)).some(a=>a.tipo==='cobra'));
 assert.equal(L.ler('{"vezes":4}').plano.vezes,4);assert(L.ler('{"vezes":9}').erro);console.log('logica ok');
 // a cara do dia
 {const L=await import('../site/logica.js'),c={v:2},r=n=>Object.fromEntries(L.REF.slice(0,n).map(x=>[L.slug(x.nome),{ok:true}])),D={
@@ -41,5 +41,8 @@ assert.equal(L.ler('{"vezes":4}').plano.vezes,4);assert(L.ler('{"vezes":9}').err
  if(!/1 fora do plano, 1 pulada/.test(v('08:05',['fora','sim','pulou','sim'])))throw Error(v('08:05',['fora','sim','pulou','sim']));
  const h=q=>L.dia({'2026-12-10':{dormiu:'22:00',acordou:'05:20',ref:ref(...q)}},c,'2026-12-10','2026-12-20').h;e(h(['sim','sim','sim','sim'])==='estrela'||h(['sim','sim','sim','sim'])==='feliz',true);if(h(['fora','fora','pulou','pulou'])===h(['sim','sim','sim','sim']))throw Error('nota não muda a cara');console.log('notas das refeições ok')}
 {const L=await import('../site/logica.js'),c={modo:'ferias'},h=x=>L.astral({'2026-12-23':x},c,new Date(2026,11,23,16)).h,e=(a,b)=>{if(a!==b)throw Error('astral: '+a+' != '+b)};
- e(h({}),'');e(h({acordou:'08:05',ref:{cafedamanha:{ok:true,txt:'pão',h:'10:30',q:'fora'},almoco:{ok:true,txt:'x',q:'meio'},lanchedatarde:{ok:true,q:'pulou'}}}),'drama');e(h({acordou:'08:05'}),'preocupado');e(h({acordou:'05:20',treino:{st:'feito'},ref:{cafedamanha:{ok:true,txt:''},almoco:{ok:true,txt:''}}}),'oculos');
+ e(h({}),'');e(h({acordou:'08:05',ref:{cafedamanha:{ok:true,txt:'pão',h:'10:30',q:'fora'},almoco:{ok:true,txt:'x',q:'meio'},lanchedatarde:{ok:true,q:'pulou'}}}),L.numD('2026-12-23')%7===0?'drama':L.numD('2026-12-23')%2?'poca':'preocupado');e(h({acordou:'08:05'}),'preocupado');e(h({acordou:'05:20',treino:{st:'feito'},ref:{cafedamanha:{ok:true,txt:''},almoco:{ok:true,txt:''}}}),'oculos');
  const{bicho,NOME,CHAPEUS}=await import('../site/bicho.js');for(const n of Object.keys(NOME))for(const q of Object.keys(CHAPEUS))if(/NaN|undefined/.test(bicho(n,'',q)))throw Error('desenho '+n+' '+q);const{frase}=await import('../site/bicho.js');for(const n of Object.keys(NOME))if(!frase(n,1))throw Error('sem fala '+n);console.log('mascote e astral ok')}
+{const L=await import('../site/logica.js'),{NOME}=await import('../site/bicho.js'),fs=await import('fs');for(const g in L.FALAS)for(let i=0;i<L.FALAS[g].length;i++){const x=L.falaA(g,'2026-12-23',i,{R:'Almoço',L:'A',Q:'1 L',M:'3 L',F:'2 L',X:'Falta 1.',A:'Amanhã.'});if(/[{}]|undefined/.test(x.titulo+x.corpo)||!NOME[x.cara]||!fs.existsSync(new URL('../site/caras/'+x.cara+'.png',import.meta.url))||x.titulo.length>42||x.corpo.length>125)throw Error('fala '+g+' '+JSON.stringify(x))}
+ const c={modo:'ferias',agua:{meta:3000},avisos:{nivel:'medio',agua:true}},g=(agua,h,m)=>L.avisos({'2026-12-22':{agua}},c,new Date(2026,11,22,h,m)).find(a=>/^agua/.test(a.tipo));
+ const p=g({a:{ml:500,h:'09:00'}},14,30),n=g({a:{ml:500,h:'09:00'},b:{ml:500,h:'13:00'}},14,30),em=(x,k)=>L.FALAS[k].some(f=>f[2]===x.cara&&x.titulo===f[0]);if(!em(p,'aguaParou')||!em(n,'agua')||!em(g({},14,30),'aguaNada')||!em(g({},10,30),'aguaZero'))throw Error('agua '+JSON.stringify([p,n]));if(!/500 ml/.test(p.corpo))throw Error(p.corpo);console.log('falas ok')}

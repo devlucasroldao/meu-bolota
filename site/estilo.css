@@ -426,3 +426,5 @@ html,#tela,.hoje>section:last-child,#folha,#folha .fb{scrollbar-width:none!impor
 .tl .q .ic{width:28px;height:28px}.ata .rd{padding:12px 8px;min-height:72px;height:auto}.cmd .opt{margin:0 0 14px}
 .conhece{margin-top:18px;text-align:center}.conhece a{color:var(--verde);font-weight:800;text-decoration:none;font-size:15px}
 a.op{text-decoration:none;color:inherit}
+.exe+.exe{margin-top:8px}
+.exe small{white-space:normal!important;overflow:visible!important}

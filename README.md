@@ -82,6 +82,7 @@ Para mexer no código:
 - Mudou algo em `site/`? Aumente o número em `C`, no `site/sw.js`, para todo mundo receber a versão nova.
 - `supabase/functions/avisos/index.ts` tem uma cópia das regras de `site/logica.js`. Mudou uma, mude a outra.
 - Texto do app é curto e em português simples.
+- As falas dos avisos ficam em `FALAS`, no `site/logica.js`. Elas dizem o que fazer, com humor e sem bronca. Cara nova em aviso precisa de um PNG em `site/caras/`.
 
 ## Primeira versão
 
