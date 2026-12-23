@@ -49,7 +49,7 @@ Cada pessoa só lê os próprios dados, e quem garante isso é o banco (RLS), n�
 ## Rodar o seu
 
 1. Crie um projeto grátis no [Supabase](https://supabase.com).
-2. No SQL Editor, rode `supabase/esquema.sql` e depois `supabase/suporte.sql`.
+2. No SQL Editor, rode `supabase/esquema.sql`, depois `supabase/suporte.sql` e `supabase/painel.sql`.
 3. Coloque o endereço e a chave pública do projeto em `site/config.js`, e troque o endereço do Supabase em `site/vercel.json`.
 4. Abra a pasta: `npx serve site`
 
@@ -58,7 +58,7 @@ Para ter os avisos também:
 1. Publique a função: `supabase functions deploy avisos --no-verify-jwt`. Ela confere sozinha quem está chamando.
 2. Troque `SEU_PROJETO` em `supabase/agenda.sql` e rode no SQL Editor.
 
-Para ler as mensagens de suporte dentro do app, coloque o id da sua conta na tabela `donos`.
+Para ver a **Área do criador** (mensagens de suporte e contagens de uso), coloque o id da sua conta na tabela `donos`. Quem confere isso é o banco.
 
 ## Ajudar
 
