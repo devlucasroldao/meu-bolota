@@ -13,7 +13,8 @@ const min=t=>{const[a,b]=t.split(':');return a*60+ +b},hm=m=>pad(Math.floor(m/60
 const todayKey=n=>key(new Date(n.getTime()-4*36e5));
 const conf=(c,m)=>({...DEF[m],...(c.horarios?.[m]||{})});
 const sono=d=>{if(!d?.dormiu||!d?.acordou)return null;return (min(d.acordou)-min(d.dormiu)+1440)%1440};
-function base(c,k){const m=c.modo||'ferias',f=conf(c,m),w=dow(k),fac=m==='faculdade',aula=fac&&f.aulas.includes(w),pos=fac&&f.aulas.includes((w+6)%7);
+const modoDe=(c,k)=>c.aulasDe?(k>=c.aulasDe&&(!c.aulasAte||k<=c.aulasAte)?'faculdade':'ferias'):c.modo||'ferias';
+function base(c,k){const m=modoDe(c,k),f=conf(c,m),w=dow(k),fac=m==='faculdade',aula=fac&&f.aulas.includes(w),pos=fac&&f.aulas.includes((w+6)%7);
  return{m,f,w,aula,pos,plan:f.dias.includes(w),acordar:pos?f.acordarAula:f.acordar,dormir:aula?f.dormirAula:f.dormir}}
 function treino(days,c,k){
  const seg=add(k,-((dow(k)+6)%7)),wk=[...Array(7)].map((_,i)=>add(seg,i)),t=x=>days[x]?.treino;
@@ -31,12 +32,13 @@ function agenda(c,k,tr){const b=base(c,k),a=[];
  a.push([b.dormir,'Dormir','']);const o=x=>x[1]==='Dormir'?cama(b):min(x[0]);return a.sort((x,y)=>o(x)-o(y))}
 function minutos(n){return n.getHours()*60+n.getMinutes()+(key(n)!==todayKey(n)?1440:0)}
 function amanha(days,c,K,T){return treino(days,c,add(K,1)).dia?'Amanhã tem treino '+T.proxLetra+'.':'Amanhã é dia de descansar.'}
-function avisos(days,c,n){const K=todayKey(n),m=minutos(n),d=days[K]||{},T=treino(days,c,K),b=base(c,K),p={cama:true,comida:true,treino:true,...c.avisos},l=[];
+function avisos(days,c,n){const K=todayKey(n),m=minutos(n),d=days[K]||{},T=treino(days,c,K),b=base(c,K),p={cama:true,comida:true,treino:true,...c.avisos},l=[],am=amanha(days,c,K,T);
  const por=(q,t,tipo,titulo,corpo)=>{if(p[q]&&m>=t&&m-t<4)l.push({dia:K,tipo,titulo,corpo})};
- por('cama',cama(b)-10,'cama','Cama em 10 minutos',amanha(days,c,K,T));
- for(const x of agenda(c,K,T.dia)){if(x[3]&&!d.ref?.[x[3]]?.ok)por('comida',min(x[0]),'r-'+x[3],x[1],x[2]);
-  if(x[1]==='Treino'&&!d.treino?.st)por('treino',min(x[0]),'treino','Hora do treino '+T.letra,T.pouco?'Você dormiu pouco. Vale trocar por uma caminhada de 20 min.':(c.treinos?.[T.letra]||TR[T.letra]))}
- if(T.dia&&!d.treino?.st)por('treino',1200,'cobra','Treinou hoje?','Se não deu, faça o mínimo de 10 minutos. O treino passa para outro dia.');
+ por('cama',cama(b)-10,'cama','A cama está te chamando','Faltam 10 minutos. '+am);
+ por('cama',cama(b)+90,'acabado','Olha o meu estado','Já passou 1h30 da hora de dormir. Larga o celular, vai.');
+ for(const x of agenda(c,K,T.dia)){if(x[3]&&!d.ref?.[x[3]]?.ok)por('comida',min(x[0]),'r-'+x[3],x[1]+': ouvi dizer que tem comida',x[2]);
+  if(x[1]==='Treino'&&!d.treino?.st)por('treino',min(x[0]),'treino','Hora do treino '+T.letra+'. Bora?',T.pouco?'Você dormiu pouco. Vale trocar por uma caminhada de 20 min.':(c.treinos?.[T.letra]||TR[T.letra]))}
+ if(T.dia&&!d.treino?.st)por('treino',1200,'cobra','E o treino, saiu?','Se não deu, 10 minutos já contam. O treino passa para outro dia.');
  return l}
 const url = Deno.env.get("SUPABASE_URL")!;
 const chave = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY") ?? Object.values(JSON.parse(Deno.env.get("SUPABASE_SECRET_KEYS") ?? "{}"))[0] as string;
@@ -77,7 +79,7 @@ Deno.serve(async (req) => {
       const { data: { user } } = await db.auth.getUser((req.headers.get("authorization") ?? "").replace("Bearer ", ""));
       if (!user) return ok({ erro: "login" }, 401);
       const { data } = await db.from("aparelhos").select("endpoint,dados").eq("user_id", user.id);
-      return ok({ enviados: await manda(data ?? [], { tipo: "teste", titulo: "Meu dia", corpo: "Os avisos estão funcionando." }, await vapid()) });
+      return ok({ enviados: await manda(data ?? [], { tipo: "teste", titulo: "Oi, sou o Bolota!", corpo: "Os avisos estão funcionando." }, await vapid()) });
     }
     if (acao === "rodar") {
       const s = await segredo("cron");

@@ -1,4 +1,4 @@
-# Meu dia
+# Bolota
 
 App de rotina: sono, treino, comida, esportes e avisos. Funciona no iPhone e no notebook.
 
