@@ -95,13 +95,18 @@ function humor(days,c,n){const p=proximo(days,c,n),K=todayKey(n),T=treino(days,c
  if(p.tipo==='comida'&&p.falta<=-45)return'bravo';if(T.dia&&!T.hoje&&minutos(n)>=1200)return'bravo';
  if(p.falta<=30){if(p.tipo==='comida')return'fome';if(p.tipo==='treino')return'foco'}return'acordado'}
 // Como foi o dia, para dar a cara do Bolota. Falta de anotação não vira nota ruim: sem duas áreas anotadas, o dia fica "pouco anotado".
+// como foi a refeição: sim (no plano), meio, fora, pulou ou '' (a pessoa ainda não disse)
+const qualR=(c,s,r)=>{if(!r?.ok)return'';if(r.q)return r.q;const p=(c.refeicoes||REF).find(x=>slug(x.nome)===s);return!r.txt||p&&[p.itens,...(p.outras||[])].includes(r.txt)?'sim':''};
+const PESO={sim:1,meio:.6,fora:.25,pulou:0,'':.6},contaR=(c,d)=>{const n={sim:0,meio:0,fora:0,pulou:0,'':0};for(const[s,r]of Object.entries(d?.ref||{}))if(r?.ok)n[qualR(c,s,r)]++;return n};
+// quanto a hora real passou da meta, em minutos (negativo é antes)
+const atraso=(real,meta)=>real&&meta?(min(real)-min(meta)+2160)%1440-720:0;
 function dia(days,c,k,hoje){const d=days[k],calc=k=>{const d=days[k];if(!d)return null;const z=sono(d),ok=Object.values(d.ref||{}).filter(x=>x?.ok).length,T=treino(days,c,k),st=d.treino?.st,al=ativs(d),p=[],t=[];
   const n=Math.max(ok,agenda(c,k,T.dia||st==='feito').filter(x=>x[3]).length);
-  if(z!=null){p.push(z>=420?1:z>=360?.6:z>=300?.3:0);t.push('dormiu '+dur(z))}
-  if(ok){p.push(ok/n);t.push('marcou '+ok+' de '+n+' refeições')}
+  if(z!=null){const at=atraso(d.acordou,base(c,k).acordar);p.push(Math.max(0,(z>=420?1:z>=360?.6:z>=300?.3:0)-(at<=30?0:at<=60?.1:at<=120?.25:.4)));t.push('dormiu '+dur(z));if(at>=60)t.push('acordou '+dur(at)+' depois da meta')}
+  if(ok){const q=contaR(c,d);p.push(Object.entries(q).reduce((s,[g,v])=>s+PESO[g]*v,0)/n);t.push('marcou '+ok+' de '+n+' refeições'+(q.fora||q.pulou?' ('+[q.sim&&q.sim+' no plano',q.meio&&q.meio+' mais ou menos',q.fora&&q.fora+' fora do plano',q.pulou&&q.pulou+(q.pulou>1?' puladas':' pulada')].filter(Boolean).join(', ')+')':''))}
   if(st){p.push({feito:1,minimo:.6,nao:0}[st]);t.push({feito:'treinou',minimo:'fez o treino mínimo',nao:'não treinou'}[st])}
   if(al.length){if(!st)p.push(1);t.push('fez '+al.map(x=>String(x[1].tipo||'esporte').toLowerCase()).join(' e '))}
-  return p.length||num(d.passos)?{p,t,v:p.length?p.reduce((a,b)=>a+b)/p.length:null,forte:st==='feito'&&al.length>0,z,ok,st,al}:null};
+  return p.length||num(d.passos)?{p,t,v:p.length?p.reduce((a,b)=>a+b)/p.length:null,forte:st==='feito'&&al.length>0,z,ok:(q=>q.sim+q.meio+q[''])(contaR(c,d)),st,al}:null};
  const a=calc(k);if(!a)return null;const f=(h,n,m)=>({h,n,m,t:a.t});
  if(a.forte)return f('forte','Dia de monstro','Treino e esporte no mesmo dia. Agora descansa, que músculo cresce dormindo.');
  if(k===hoje)return a.st==='feito'||a.ok>=3||a.al.length?f('feliz','Indo bem','Hoje ainda não acabou. Continua assim.'):a.z!=null&&a.z<300?f('acabado','Começou difícil','Você dormiu pouco. Pega leve hoje e deita mais cedo.'):f('acordado','Em andamento','Hoje ainda não acabou. A cara muda conforme você marca.');
@@ -113,14 +118,15 @@ function dia(days,c,k,hoje){const d=days[k],calc=k=>{const d=days[k];if(!d)retur
  if(a.v>=.15)return f('acabado','Dia difícil','Acontece. O próximo começa do zero.');
  return f('caveira','Dia de caveira','Foi o fundo do poço, e passou. Não precisa treinar em dobro nem comer menos para compensar: só volte ao plano.')}
 // Números do período, para a pessoa ver o que vai bem e o que melhorar
-function resumo(days,c,ks,hoje,aberta){const md=l=>l.length?Math.round(l.reduce((a,b)=>a+b)/l.length):null,sn=[],me=[],ps=[];let ok=0,tot=0,tr=0,at=0,reg=0;
+function resumo(days,c,ks,hoje,aberta){const md=l=>l.length?Math.round(l.reduce((a,b)=>a+b)/l.length):null,sn=[],me=[],ps=[];let ok=0,tot=0,tr=0,at=0,reg=0;const qs={sim:0,meio:0,fora:0,pulou:0,'':0};
  for(const k of ks){const d=days[k];if(!d)continue;const z=sono(d),rs=Object.values(d.ref||{}).filter(x=>x?.ok).length,al=ativs(d);if(z==null&&!rs&&!d.treino?.st&&!al.length&&!num(d.passos))continue;reg++;
   if(z!=null){sn.push(z);const o=base(c,add(k,-1)),b=base(c,k);me.push((min(b.acordar)-min(o.dormir)+1440)%1440)}
-  if(rs){ok+=rs;tot+=k===hoje?rs:Math.max(rs,agenda(c,k,treino(days,c,k).dia||d.treino?.st==='feito').filter(x=>x[3]).length)}
+  if(rs){const q=contaR(c,d);for(const g in q)qs[g]+=q[g];ok+=rs;tot+=k===hoje?rs:Math.max(rs,agenda(c,k,treino(days,c,k).dia||d.treino?.st==='feito').filter(x=>x[3]).length)}
   if(d.treino?.st==='feito')tr++;for(const[,a]of al)at+=a.min||0;const p=num(d.passos);if(p)ps.push(p)}
  const S=md(sn),Mt=md(me),semanas=ks.length/7,meta=c.vezes||base(c,ks.at(-1)).f.dias.length,alvo=aberta?meta:Math.round(meta*semanas),l=[];
  if(reg>=2){if(sn.length>=2)l.push(S>=Mt-20?{bom:1,t:'Seu sono está no plano: '+dur(S)+' por noite.'}:{bom:0,t:'Você dorme '+dur(S)+' por noite. O plano é '+dur(Mt)+'.'});
-  if(tot)l.push(ok/tot>=.75?{bom:1,t:'Você marcou '+ok+' de '+tot+' refeições.'}:{bom:0,t:'Faltou marcar '+(tot-ok)+' de '+tot+' refeições.'});
+  if(tot&&ok/tot>=.75&&qs.fora+qs.pulou>=2)l.push({bom:0,t:[qs.fora&&qs.fora+(qs.fora>1?' refeições ficaram':' refeição ficou')+' fora do plano',qs.pulou&&(qs.fora?'':'Você não comeu em ')+qs.pulou+(qs.fora?(qs.pulou>1?' foram puladas':' foi pulada'):(qs.pulou>1?' refeições':' refeição'))].filter(Boolean).join(' e ')+'. Tente deixar uma pronta na véspera.'});
+  else if(tot)l.push(ok/tot>=.75?{bom:1,t:'Você marcou '+ok+' de '+tot+' refeições.'}:{bom:0,t:'Faltou marcar '+(tot-ok)+' de '+tot+' refeições.'});
   if(alvo&&(tr>=alvo||!aberta))l.push(tr>=alvo?{bom:1,t:'Meta de treinos batida: '+tr+' de '+alvo+'.'}:{bom:0,t:'Treinos feitos: '+tr+' de '+alvo+'.'})}
- return{reg,sono:S,sonoMeta:Mt,ok,tot,treinos:tr,alvo,ativMin:at,passos:md(ps),dicas:l}}
-export{resumo,DS,DL,TR,DEF,REF,slug,pad,key,add,dow,min,hm,dur,cama,todayKey,conf,sono,base,treino,agenda,num,br,ativs,aguas,totA,litro,sonecas,durS,atxt,somas,ler,minutos,amanha,avisos,modoDe,proximo,humor,dia,COMECO,migra,milhar};
+ return{reg,qs,sono:S,sonoMeta:Mt,ok,tot,treinos:tr,alvo,ativMin:at,passos:md(ps),dicas:l}}
+export{resumo,qualR,contaR,atraso,DS,DL,TR,DEF,REF,slug,pad,key,add,dow,min,hm,dur,cama,todayKey,conf,sono,base,treino,agenda,num,br,ativs,aguas,totA,litro,sonecas,durS,atxt,somas,ler,minutos,amanha,avisos,modoDe,proximo,humor,dia,COMECO,migra,milhar};

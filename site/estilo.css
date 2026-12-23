@@ -371,3 +371,19 @@ html,#tela,.hoje>section:last-child,#folha,#folha .fb{scrollbar-width:none!impor
 
 /* quanto o Bolota insiste */
 .niv{display:grid;gap:10px}.niv button{display:grid;grid-template-columns:30px minmax(0,1fr) auto;gap:12px;align-items:center;text-align:left;background:var(--carta);border:2px solid var(--linha);border-radius:22px;padding:14px;box-shadow:0 3px 0 var(--linha)}.niv button:active{transform:translateY(3px);box-shadow:none}.niv i{width:28px;height:28px;border-radius:50%;border:3px solid var(--fraca);display:grid;place-items:center}.niv i .ic{width:15px;height:15px;opacity:0;color:var(--no-verde)}.niv b{display:block;font-size:17px;font-weight:800}.niv small{display:block;color:var(--fraca);font-size:14px;line-height:1.35;margin-top:2px}.niv em{font-style:normal;font-weight:700;font-size:13px;color:var(--fraca);text-align:right;max-width:60px;line-height:1.25}.niv [aria-checked=true]{border-color:var(--verde);background:var(--menta)}.niv [aria-checked=true] i{background:var(--verde);border-color:var(--verde)}.niv [aria-checked=true] i .ic{opacity:1}
+
+/* abrir uma linha: sem animar altura, que é o que travava no celular */
+.lista .dob{transition:none;transform:none;opacity:1}
+.pausa .bicho,.pausa .bicho *{animation-play-state:paused!important}
+.leve .bicho *,.leve .treino-t .ja{animation:none!important}
+.leve #nav,.leve .fc{backdrop-filter:none;-webkit-backdrop-filter:none;background:var(--carta)}.leve .fc{background:var(--fundo)}
+/* como foi a refeição */
+.li .stt{display:flex;align-items:center;gap:5px;font-weight:700;color:var(--tinta)!important;white-space:normal!important;line-height:1.25}.stt .ic{width:13px;height:13px;flex:none;color:var(--verde)}
+.ntq{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:8px;padding-bottom:3px}.ntq button{border:2px solid var(--linha);background:var(--carta);border-radius:18px;padding:10px 4px;min-height:72px;font-weight:700;font-size:14px;line-height:1.2;display:grid;justify-items:center;align-content:center;gap:6px;box-shadow:0 3px 0 var(--linha)}.ntq button:active{transform:translateY(3px);box-shadow:none}.ntq i{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:var(--menta);color:var(--verde)}.ntq .ic{width:15px;height:15px}.ntq [aria-checked=true]{border-color:var(--verde);background:var(--menta);font-weight:900}.ntq [aria-checked=true] i{background:var(--verde);color:var(--no-verde)}
+.qbar{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:12px}.qbar li{display:grid;grid-template-columns:18px minmax(0,1fr) auto;gap:4px 10px;align-items:center;font-weight:600;font-size:15px}.qbar .ic{width:16px;height:16px;color:var(--verde)}.qbar em{font-style:normal;font-weight:900}.qbar i{grid-column:2/-1;grid-row:2;height:8px;border-radius:5px;background:var(--fundo);overflow:hidden}.qbar i b{display:block;height:100%;background:var(--verde);border-radius:5px}
+#seudia{scroll-margin-top:calc(env(safe-area-inset-top,0px) + 14px)}
+@media(max-width:899px){.sem>.comS{order:3!important;grid-column:1/-1!important}}
+.leve .tampa{transform:translateY(var(--d))!important}
+#st button{flex:none}#st span{min-width:0}@media(max-width:899px){.hoje .li{gap:11px}#st{padding-right:10px}}
+.longe #tela .bicho,.longe #tela .bicho *{animation-play-state:paused!important}
+.pausa .li .ic{animation:none!important}.pausa .ln{transition:none!important}

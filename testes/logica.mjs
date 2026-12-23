@@ -35,3 +35,8 @@ assert.equal(L.ler('{"vezes":4}').plano.vezes,4);assert(L.ler('{"vezes":9}').err
  console.log('ícones ok')}
 {const{totA,litro,durS,sonecas}=await import('../site/logica.js');const d={agua:{b:{ml:500},a:{ml:1000},c:null},soneca:{x:{de:'13:00',ate:'14:20'},y:null}};
  if(totA(d)!==1500||litro(1500)!=='1,5 L'||litro(250)!=='250 ml'||litro(3000)!=='3 L'||sonecas(d).length!==1||durS(sonecas(d)[0][1])!==80||durS({de:'23:50',ate:'00:10'})!==20)throw Error('água ou soneca');console.log('água e soneca ok')}
+{const L=await import('../site/logica.js'),c={modo:'ferias'},ref=(...q)=>Object.fromEntries(['cafedamanha','almoco','lanchedatarde','jantar'].map((k,i)=>[k,{ok:!!q[i],txt:q[i]==='sim'?'':'pão',q:q[i]}])),e=(a,b)=>{if(a!==b)throw Error('nota: '+a+' != '+b)};
+ e(L.qualR(c,'almoco',{ok:true,txt:''}),'sim');e(L.qualR(c,'almoco',{ok:true,txt:'pizza'}),'');e(L.qualR(c,'almoco',{ok:false,q:'fora'}),'');e(L.atraso('08:05','05:20'),165);e(L.atraso('00:20','23:45'),35);e(L.atraso('05:00','05:20'),-20);
+ const v=(a,q)=>L.dia({'2026-12-10':{acordou:a,ref:ref(...q),treino:{st:'nao'}},'2026-12-09':{},'2026-12-10b':{}},c,'2026-12-10','2026-12-20').t.join('|');
+ if(!/1 fora do plano, 1 pulada/.test(v('08:05',['fora','sim','pulou','sim'])))throw Error(v('08:05',['fora','sim','pulou','sim']));
+ const h=q=>L.dia({'2026-12-10':{dormiu:'22:00',acordou:'05:20',ref:ref(...q)}},c,'2026-12-10','2026-12-20').h;e(h(['sim','sim','sim','sim'])==='estrela'||h(['sim','sim','sim','sim'])==='feliz',true);if(h(['fora','fora','pulou','pulou'])===h(['sim','sim','sim','sim']))throw Error('nota não muda a cara');console.log('notas das refeições ok')}

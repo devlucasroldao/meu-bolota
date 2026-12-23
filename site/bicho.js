@@ -86,6 +86,7 @@ const I={
  esporte:'<circle cx="12" cy="12" r="10"/><path d="M2.400 9.400c6 2.600 13.200 2.600 19.200 0" fill="none" stroke="var(--olho,var(--carta))" stroke-width="1.400"/>'+o(12,14.800,5.400),
  soneca:'<path d="M3 10.600h8.600L3 20.400h8.600M14 3.600h7l-7 8h7" fill="none" stroke="currentColor" stroke-width="2.600" stroke-linecap="round" stroke-linejoin="round"/>',
  agua:'<path d="M12 1.800c4 4.600 7.400 8.400 7.400 12.800A7.400 7.400 0 0 1 4.600 14.600C4.600 10.200 8 6.400 12 1.800z"/>'+o(12,14.4,5.4),
+ meio:'<path d="M3.500 14c2.400-4.800 5.400-4.800 8.500-2s6.100 2.800 8.500-2" fill="none" stroke="currentColor" stroke-width="3.200" stroke-linecap="round"/>',
  hora:'<circle cx="12" cy="12" r="10"/><path d="M12 6.400V12l3.800 2.600" fill="none" stroke="var(--olho,#fff)" stroke-width="2.300" stroke-linecap="round" stroke-linejoin="round"/>',
  relogio:'<path d="M8 6.400L8.600 2h6.800l.6 4.400M8 17.600l.6 4.400h6.800l.6-4.400" /><rect x="5" y="5.400" width="14" height="13.200" rx="4.600"/>'+o(12,11.600,5.400),
  aviso:'<path d="M12 2.600c4.200 0 6.800 3 6.800 7.200 0 4 1 5.600 2.600 7.600H2.600c1.600-2 2.600-3.600 2.600-7.600 0-4.200 2.600-7.200 6.800-7.200z"/><path d="M9 19.600a3 3 0 0 0 6 0z"/>'+o(12,10.600,5.200),
