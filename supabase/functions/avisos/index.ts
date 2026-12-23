@@ -66,7 +66,7 @@ async function manda(aps: any[], aviso: unknown, v: any) {
   let n = 0;
   for (const a of aps) {
     try {
-      const r = webpush.generateRequestDetails(a.dados, JSON.stringify(aviso), { TTL: 900, urgency: "high", vapidDetails: { subject: "https://meu-dia-zeta-one.vercel.app", publicKey: v.publicKey, privateKey: v.privateKey } } as any);
+      const r = webpush.generateRequestDetails(a.dados, JSON.stringify(aviso), { TTL: 900, urgency: "high", vapidDetails: { subject: "https://meubolota.vercel.app", publicKey: v.publicKey, privateKey: v.privateKey } } as any);
       const x = await fetch(a.endpoint, { method: "POST", headers: r.headers as any, body: r.body as any, redirect: "error" });
       if (x.ok) n++;
       else { console.log("push", x.status, await x.text()); if (x.status === 404 || x.status === 410) await db.from("aparelhos").delete().eq("endpoint", a.endpoint); }
