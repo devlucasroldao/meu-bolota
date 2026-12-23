@@ -62,7 +62,7 @@ function ler(txt){let j;try{j=JSON.parse(txt.slice(txt.indexOf('{'),txt.lastInde
  return Object.keys(p).length?{plano:p}:E('Esse texto não tem nada que o painel use.')}
 function minutos(n){return n.getHours()*60+n.getMinutes()+(key(n)!==todayKey(n)?1440:0)}
 function amanha(days,c,K,T){const A=treino(days,c,add(K,1));if(A.talvez)return'Amanhã você decide se treina.';return A.dia?'Amanhã tem treino '+T.proxLetra+'.':'Amanhã é dia de descansar.'}
-function avisos(days,c,n){const K=todayKey(n),m=minutos(n),d=days[K]||{},T=treino(days,c,K),b=base(c,K),p={cama:true,comida:true,treino:true,agua:true,...c.avisos},l=[],am=amanha(days,c,K,T);
+function avisos(days,c,n){const K=todayKey(n),m=minutos(n),d=days[K]||{},T=treino(days,c,K),b=base(c,K),p={cama:true,comida:true,treino:true,agua:false,...c.avisos},l=[],am=amanha(days,c,K,T);
  // nivel: pouco avisa na hora; medio também cobra uma vez; muito avisa antes, na hora e cobra duas vezes
  const N={pouco:0,medio:1,muito:2}[c.avisos?.nivel]??1,fr=a=>a[dow(K)%a.length],por=(q,t,tipo,titulo,corpo)=>{if(p[q]&&m>=t&&m-t<4)l.push({dia:K,tipo,titulo,corpo})};
  if(days[add(K,1)]?.dormiu||Object.values(d.soneca||{}).some(x=>x?.de&&!x.ate&&(m-min(x.de)+1440)%1440<300))return l;
