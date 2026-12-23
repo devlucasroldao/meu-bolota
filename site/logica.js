@@ -79,4 +79,15 @@ function humor(days,c,n){const p=proximo(days,c,n),K=todayKey(n),T=treino(days,c
  if(p.falta<=30){if(p.tipo==='comida')return'fome';if(p.tipo==='treino')return'foco'}return'acordado'}
 function rosto(d){if(!d)return null;const z=sono(d),r=Object.values(d.ref||{}).filter(x=>x?.ok).length;
  if(d.treino?.st==='feito'||ativs(d).length||r>=3)return'feliz';if(z!=null&&z<300)return'acabado';if(d.treino?.st||r||z!=null)return'acordado';return null}
-export{DS,DL,TR,DEF,REF,slug,pad,key,add,dow,min,hm,dur,cama,todayKey,conf,sono,base,treino,agenda,num,br,ativs,atxt,somas,ler,minutos,amanha,avisos,modoDe,proximo,humor,rosto,COMECO,migra,milhar};
+// Números do período, para a pessoa ver o que vai bem e o que melhorar
+function resumo(days,c,ks,hoje,aberta){const md=l=>l.length?Math.round(l.reduce((a,b)=>a+b)/l.length):null,sn=[],me=[],ps=[];let ok=0,tot=0,tr=0,at=0,reg=0;
+ for(const k of ks){const d=days[k];if(!d)continue;const z=sono(d),rs=Object.values(d.ref||{}).filter(x=>x?.ok).length,al=ativs(d);if(z==null&&!rs&&!d.treino?.st&&!al.length&&!num(d.passos))continue;reg++;
+  if(z!=null){sn.push(z);const o=base(c,add(k,-1)),b=base(c,k);me.push((min(b.acordar)-min(o.dormir)+1440)%1440)}
+  if(rs){ok+=rs;tot+=k===hoje?rs:Math.max(rs,agenda(c,k,treino(days,c,k).dia||d.treino?.st==='feito').filter(x=>x[3]).length)}
+  if(d.treino?.st==='feito')tr++;for(const[,a]of al)at+=a.min||0;const p=num(d.passos);if(p)ps.push(p)}
+ const S=md(sn),Mt=md(me),semanas=ks.length/7,meta=c.vezes||base(c,ks.at(-1)).f.dias.length,alvo=aberta?meta:Math.round(meta*semanas),l=[];
+ if(reg>=2){if(sn.length>=2)l.push(S>=Mt-20?{bom:1,t:'Seu sono está no plano: '+dur(S)+' por noite.'}:{bom:0,t:'Você dorme '+dur(S)+' por noite. O plano é '+dur(Mt)+'.'});
+  if(tot)l.push(ok/tot>=.75?{bom:1,t:'Você marcou '+ok+' de '+tot+' refeições.'}:{bom:0,t:'Faltou marcar '+(tot-ok)+' de '+tot+' refeições.'});
+  if(alvo&&(tr>=alvo||!aberta))l.push(tr>=alvo?{bom:1,t:'Meta de treinos batida: '+tr+' de '+alvo+'.'}:{bom:0,t:'Treinos feitos: '+tr+' de '+alvo+'.'})}
+ return{reg,sono:S,sonoMeta:Mt,ok,tot,treinos:tr,alvo,ativMin:at,passos:md(ps),dicas:l}}
+export{resumo,DS,DL,TR,DEF,REF,slug,pad,key,add,dow,min,hm,dur,cama,todayKey,conf,sono,base,treino,agenda,num,br,ativs,atxt,somas,ler,minutos,amanha,avisos,modoDe,proximo,humor,rosto,COMECO,migra,milhar};
