@@ -103,7 +103,7 @@ const atraso=(real,meta)=>real&&meta?(min(real)-min(meta)+2160)%1440-720:0;
 function dia(days,c,k,hoje){const d=days[k],calc=k=>{const d=days[k];if(!d)return null;const z=sono(d),ok=Object.values(d.ref||{}).filter(x=>x?.ok).length,T=treino(days,c,k),st=d.treino?.st,al=ativs(d),p=[],t=[];
   const n=Math.max(ok,agenda(c,k,T.dia||st==='feito').filter(x=>x[3]).length);
   if(z!=null){const at=atraso(d.acordou,base(c,k).acordar);p.push(Math.max(0,(z>=420?1:z>=360?.6:z>=300?.3:0)-(at<=30?0:at<=60?.1:at<=120?.25:.4)));t.push('dormiu '+dur(z));if(at>=60)t.push('acordou '+dur(at)+' depois da meta')}
-  if(ok){const q=contaR(c,d);p.push(Object.entries(q).reduce((s,[g,v])=>s+PESO[g]*v,0)/n);t.push('marcou '+ok+' de '+n+' refeições'+(q.fora||q.pulou?' ('+[q.sim&&q.sim+' no plano',q.meio&&q.meio+' mais ou menos',q.fora&&q.fora+' fora do plano',q.pulou&&q.pulou+(q.pulou>1?' puladas':' pulada')].filter(Boolean).join(', ')+')':''))}
+  if(ok){const q=contaR(c,d);p.push(Object.entries(q).reduce((s,[g,v])=>s+PESO[g]*v,0)/n);t.push('marcou '+ok+' de '+n+' refeições'+(q.fora||q.pulou?' ('+[q.sim&&q.sim+' no plano',q.meio&&q.meio+' em parte',q.fora&&q.fora+' fora do plano',q.pulou&&q.pulou+(q.pulou>1?' puladas':' pulada')].filter(Boolean).join(', ')+')':''))}
   if(st){p.push({feito:1,minimo:.6,nao:0}[st]);t.push({feito:'treinou',minimo:'fez o treino mínimo',nao:'não treinou'}[st])}
   if(al.length){if(!st)p.push(1);t.push('fez '+al.map(x=>String(x[1].tipo||'esporte').toLowerCase()).join(' e '))}
   return p.length||num(d.passos)?{p,t,v:p.length?p.reduce((a,b)=>a+b)/p.length:null,forte:st==='feito'&&al.length>0,z,ok:(q=>q.sim+q.meio+q[''])(contaR(c,d)),st,al}:null};
