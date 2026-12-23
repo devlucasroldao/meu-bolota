@@ -69,7 +69,7 @@ Para mexer no código:
 
 ## Quem fez
 
-Criado por [Lucas Roldão](https://devlucasroldao.vercel.app/). Código sob a [licença MIT](LICENSE). A fonte tem licença própria, em `site/fonte-licenca.txt`.
+Criado por [Lucas Roldão](https://devlucasroldao.vercel.app/). Código sob a [licença MIT](LICENSE). A fonte tem licença própria, em `site/fonte-licenca.txt`. Os logos do ChatGPT, do Claude e do Gemini pertencem às suas empresas, só identificam os links e não entram na licença MIT.
 
 ---
 

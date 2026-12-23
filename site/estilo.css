@@ -313,3 +313,6 @@ html,#tela,.hoje>section:last-child,#folha,#folha .fb{scrollbar-width:none!impor
 /* hora no centro do campo: no iPhone o texto só centraliza com flex e altura de linha cheia */
 .ph input[type=time]{display:flex;align-items:center;justify-content:center;height:44px;min-height:44px;line-height:44px;padding:0;margin:0}.relo .ph input[type=time]{height:60px;line-height:56px;padding:0}.bv .relo .ph input[type=time]{height:50px;line-height:46px}.ph input::-webkit-date-and-time-value{min-height:0;height:auto;margin:0;padding:0;line-height:inherit;text-align:center}
 @media(min-width:900px) and (max-height:820px){#nav .marca small{display:none}.fixo .toque .bicho{transform:scale(.9);transform-origin:50% 92%}}
+
+/* logos das IAs, sempre sobre branco para valer no claro e no escuro */
+.ias a.b i,.passos a.b i{width:34px;height:34px;background:#fff;box-shadow:0 0 0 1.500px var(--linha)}.ias a.b i img,.passos a.b i img{width:22px;height:22px;display:block}
