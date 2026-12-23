@@ -8,7 +8,7 @@
 
 De graça, em português, no celular e no computador.
 
-[**Abrir o app**](https://meubolota.vercel.app) · [Mandar uma ideia](../../issues) · [Rodar o seu](#rodar-o-seu)
+[**Conhecer o Bolota**](https://meubolota.vercel.app) · [Entrar no app](https://meubolota.vercel.app/app) · [Mandar uma ideia](../../issues) · [Rodar o seu](#rodar-o-seu)
 
 </div>
 
@@ -18,6 +18,12 @@ De graça, em português, no celular e no computador.
 
 <img src="docs/telas.webp" alt="Quatro telas do app: um dia difícil, o treino marcado, a semana e os chapéus">
 
+## Experimente antes de criar conta
+
+Na [página de apresentação](https://meubolota.vercel.app) dá para viver um dia com o Bolota em cinco toques, provar os chapéus e ver as 30 caras.
+
+<a href="https://meubolota.vercel.app"><img src="docs/pagina.webp" alt="Página de apresentação: a frase Você esquece de comer, ele faz drama, e o Bolota reagindo na hora do almoço" width="720"></a>
+
 ## O que ele faz
 
 - **Mostra o próximo passo.** Comer, treinar ou dormir, com a hora. Fez, tocou, acabou.
@@ -26,6 +32,7 @@ De graça, em português, no celular e no computador.
 - **Vive o dia com você.** Acordou tarde e pulou o lanche? Ele entra em crise. Treinou? Sua junto. Sumiu por uns dias? Congela, e você quebra o gelo no toque.
 - **Chama na hora certa.** Avisos no celular, inclusive no iPhone, depois de instalar o app na Tela de Início.
 - **Conversa com a sua IA.** Gera um resumo para você colar no ChatGPT, Claude ou Gemini, e aceita de volta um plano pronto.
+- **Mostra qualquer dia de novo.** Toque no calendário para ver o resumo, copiar ou repetir a comida que deu certo.
 - **Troca de chapéu.** Tem panela. Tem pato. Não tem motivo.
 
 O Bolota não substitui médico, nutricionista ou educador físico.
@@ -36,7 +43,9 @@ JavaScript puro, sem framework e sem etapa de build. O que está em `site/` é o
 
 | Parte | Onde fica |
 | --- | --- |
-| Telas e ações | `site/app.js` |
+| Página de apresentação | `site/index.html`, `site/inicio.js`, `site/inicio.css` |
+| Quem vai para a apresentação e quem vai direto para o app | `site/porta.js` |
+| Telas e ações do app | `site/app.html`, `site/app.js` |
 | Regras do dia, treino e avisos | `site/logica.js` |
 | O mascote: caras, cores e chapéus, desenhados por código | `site/mascote.js` |
 | Ícones e falas do Bolota | `site/bicho.js` |
@@ -51,7 +60,10 @@ Cada pessoa só lê os próprios dados, e quem garante isso é o banco (RLS), n�
 1. Crie um projeto grátis no [Supabase](https://supabase.com).
 2. No SQL Editor, rode `supabase/esquema.sql`, depois `supabase/suporte.sql` e `supabase/painel.sql`.
 3. Coloque o endereço e a chave pública do projeto em `site/config.js`, e troque o endereço do Supabase em `site/vercel.json`.
-4. Abra a pasta: `npx serve site`
+4. Troque `meubolota.vercel.app` pelo seu endereço em `site/index.html`.
+5. Abra a pasta: `npx serve site`
+
+Para outras pessoas criarem conta, configure um servidor de e-mail (SMTP) no Supabase. O que vem de fábrica só entrega para quem faz parte do projeto.
 
 Para ter os avisos também:
 
