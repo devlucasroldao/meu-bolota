@@ -31,11 +31,13 @@ export const CHAPEUS={
 let atualC='nenhum';export const vestir=c=>{atualC=CHAPEUS[c]?c:'nenhum'};
 const chapeu=(x,y,g,q)=>`<g transform="translate(${x} ${y}) rotate(${g})"><g class="hat"><g class="chapeu">${CHAPEUS[q][1]}</g></g></g>`;
 // olho oval gigante, com a pupila de "fatia de torta"
+// cada desenho tem recorte próprio: se dois dividem o mesmo id e um está escondido, a pálpebra do outro vaza
+let serie=0;
 const olho=(x,y,rx,ry,p,px,py,id,pal,som,tipo)=>{const X=x+px,Y=y+py;return`<g><clipPath id="${id}"><ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}"/></clipPath><ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" fill="#fff"/><g clip-path="url(#${id})"><g class="pup"><ellipse cx="${X}" cy="${Y}" rx="${p}" ry="${p*1.3}" fill="${T}"/>${tipo==='brilho'?`<circle cx="${X+p*.3}" cy="${Y-p*.5}" r="${p*.36}" fill="#fff"/><circle cx="${X-p*.4}" cy="${Y+p*.5}" r="${p*.2}" fill="#fff"/>`:`<path d="M${X} ${Y}L${X+p*1.3} ${Y-p*1.05}L${X+p*1.3} ${Y-p*.05}Z" fill="#fff"/>`}</g>${pal?F(`M${x-rx-4} ${y-ry-6}h${2*rx+8}V${y-ry+pal[1]*ry}L${x-rx-4} ${y-ry+pal[0]*ry}Z`,som,4.5):''}${tipo==='sem'?'':`<g class="tampa" style="--d:${-(ry*2+12)}px;transform:translateY(${-(ry*2+12)}px)"><path d="M${x-rx-4} ${y-ry-8}h${2*rx+8}V${y+ry*.42}Q${x} ${y+ry*1.02} ${x-rx-4} ${y+ry*.42}Z" fill="${som}" stroke="${T}" stroke-width="5"/><path d="M${x-rx} ${y+ry*.5}Q${x} ${y+ry*1.04} ${x+rx} ${y+ry*.5}V${y+ry+4}H${x-rx}Z" fill="${som}"/></g>`}</g><ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" fill="none" stroke="${T}" stroke-width="5"/></g>`};
-export function bicho(h='acordado',cls='',q=atualC,cor=h){
+export function bicho(h='acordado',cls='',q=atualC,cor=h){const n=h+ ++serie;
  // cor: o susto e o tombo mantêm a cor do humor em que ele estava
  const[c,som]=H[cor]||H[h],[,,w,t,[cx,cy,cg]]=H[h],Q=CHAPEUS[q],y=t+(186-t)*.36;
- const a=(q,{px=0,py=0,p=13,rx=27,ry=33,tipo}={})=>`<g class="olhos">${olho(84,y,rx,ry,p,5+px,py,'oe-'+h,q&&q[0],som,tipo)}${olho(84+rx*1.88,y-2,rx*.92,ry*.95,p*.95,-4+px,py,'od-'+h,q&&q[1],som,tipo)}</g>`;
+ const a=(q,{px=0,py=0,p=13,rx=27,ry=33,tipo}={})=>`<g class="olhos">${olho(84,y,rx,ry,p,5+px,py,'oe-'+n,q&&q[0],som,tipo)}${olho(84+rx*1.88,y-2,rx*.92,ry*.95,p*.95,-4+px,py,'od-'+n,q&&q[1],som,tipo)}</g>`;
  let r='',tras='',vento='',frente='',depois=true;
  if(h==='acordado')r=a([[.62,.5],[.3,.3]],{py:4})+L(`M112 ${y-45}q20 -14 40 -2`,8)+L(`M78 ${y+46}q36 24 70 -9M143 ${y+32}q7 1 9 8`,6);
  if(h==='icone')r=a(null,{p:15,py:3})+F(`M62 ${y+42}q48 18 98 -2q-2 48 -48 50t-50 -48z`,BOCA)+F(`M66 ${y+44}q46 15 90 -2q-1 9 -4 14q-40 10 -82 1q-3 -6 -4 -13z`,DENTE,4)+`<path d="M86 ${y+78}q24 -17 48 -1q-10 13 -24 13t-24 -12z" fill="${LING}"/>`;
