@@ -22,3 +22,6 @@ assert.equal(L.ler('{"vezes":4}').plano.vezes,4);assert(L.ler('{"vezes":9}').err
  '2026-12-16':{ref:r(1)},'2026-12-17':{dormiu:'22:00',acordou:'06:00',ref:r(7),treino:{st:'feito',letra:'B'}},'2026-12-18':{treino:{st:'feito',letra:'C'},ativ:{a:{tipo:'Pedal',min:40}}}};
  const g=k=>L.dia(D,c,k,'2026-12-20')?.h??null,e=(a,b)=>{if(a!==b)throw Error('dia: '+a+' != '+b)};
  e(g('2026-12-14'),'caveira');e(g('2026-12-15'),'oculos');e(g('2026-12-16'),'pensativo');e(g('2026-12-17'),'estrela');e(g('2026-12-18'),'forte');e(g('2026-12-19'),null);console.log('dia ok')}
+
+// duas animações com o mesmo nome: a segunda atropela a primeira em silêncio
+{const fs=await import('node:fs'),css=fs.readFileSync(new URL('../site/estilo.css',import.meta.url),'utf8'),n=[...css.matchAll(/@keyframes\s+([\w-]+)/g)].map(x=>x[1]),d=n.filter((x,i)=>n.indexOf(x)!==i);if(d.length)throw Error('animação repetida: '+[...new Set(d)]);console.log('animações ok',n.length)}
