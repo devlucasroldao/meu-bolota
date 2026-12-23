@@ -341,3 +341,4 @@ html,#tela,.hoje>section:last-child,#folha,#folha .fb{scrollbar-width:none!impor
 
 @media(max-width:899px){.sem>.cx.larga{order:0!important}.sem>.cx.rz{order:1!important}.sem>.cal{order:2!important}.sem>.cx.cheia:not(.ia),.sem>.cx.pas{order:3!important;grid-column:auto!important}.sem>.sono{order:4!important}.sem>.espL{order:5!important;grid-column:1/-1!important}}
 .mct{white-space:nowrap;flex:none}@media(max-width:389px){.mtop{gap:8px}.mtop h3{font-size:19px!important}.mct{padding:6px 10px}.mtop .setas{gap:4px}.mtop .setas button{width:36px;height:36px}}
+.ir{display:grid;justify-items:center;gap:3px;color:var(--verde)}.ir .ic{width:26px;height:26px;--olho:var(--fundo)}.ir time{color:var(--tinta)}
