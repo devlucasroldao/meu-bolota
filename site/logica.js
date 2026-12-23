@@ -77,8 +77,24 @@ function humor(days,c,n){const p=proximo(days,c,n),K=todayKey(n),T=treino(days,c
  if(p.tipo==='dormindo')return'dormindo';if(p.tipo==='cama'&&p.falta<=-90)return'acabado';if(p.tipo==='cama'&&p.falta<=60)return'sono';
  if(p.tipo==='comida'&&p.falta<=-45)return'bravo';if(T.dia&&!T.hoje&&minutos(n)>=1200)return'bravo';
  if(p.falta<=30){if(p.tipo==='comida')return'fome';if(p.tipo==='treino')return'foco'}return'acordado'}
-function rosto(d){if(!d)return null;const z=sono(d),r=Object.values(d.ref||{}).filter(x=>x?.ok).length;
- if(d.treino?.st==='feito'||ativs(d).length||r>=3)return'feliz';if(z!=null&&z<300)return'acabado';if(d.treino?.st||r||z!=null)return'acordado';return null}
+// Como foi o dia, para dar a cara do Bolota. Falta de anotação não vira nota ruim: sem duas áreas anotadas, o dia fica "pouco anotado".
+function dia(days,c,k,hoje){const d=days[k],calc=k=>{const d=days[k];if(!d)return null;const z=sono(d),ok=Object.values(d.ref||{}).filter(x=>x?.ok).length,T=treino(days,c,k),st=d.treino?.st,al=ativs(d),p=[],t=[];
+  const n=Math.max(ok,agenda(c,k,T.dia||st==='feito').filter(x=>x[3]).length);
+  if(z!=null){p.push(z>=420?1:z>=360?.6:z>=300?.3:0);t.push('dormiu '+dur(z))}
+  if(ok){p.push(ok/n);t.push('marcou '+ok+' de '+n+' refeições')}
+  if(st){p.push({feito:1,minimo:.6,nao:0}[st]);t.push({feito:'treinou',minimo:'fez o treino mínimo',nao:'não treinou'}[st])}
+  if(al.length){if(!st)p.push(1);t.push('fez '+al.map(x=>String(x[1].tipo||'esporte').toLowerCase()).join(' e '))}
+  return p.length||num(d.passos)?{p,t,v:p.length?p.reduce((a,b)=>a+b)/p.length:null,forte:st==='feito'&&al.length>0,z,ok,st,al}:null};
+ const a=calc(k);if(!a)return null;const f=(h,n,m)=>({h,n,m,t:a.t});
+ if(a.forte)return f('forte','Dia de monstro','Treino e esporte no mesmo dia. Agora descansa, que músculo cresce dormindo.');
+ if(k===hoje)return a.st==='feito'||a.ok>=3||a.al.length?f('feliz','Indo bem','Hoje ainda não acabou. Continua assim.'):a.z!=null&&a.z<300?f('acabado','Começou difícil','Você dormiu pouco. Pega leve hoje e deita mais cedo.'):f('acordado','Em andamento','Hoje ainda não acabou. A cara muda conforme você marca.');
+ if(a.p.length<2)return f('pensativo','Pouco anotado','Faltou anotação para eu saber como foi. Isso não quer dizer que foi ruim.');
+ const o=calc(add(k,-1));if(a.v>=.6&&o?.p.length>1&&o.v<.35)return f('oculos','Virou o jogo','O dia anterior foi difícil e você voltou bem.');
+ if(a.v>=.85)return f('estrela','Dia perfeito','Deu tudo certo. Guarda esse na memória.');
+ if(a.v>=.6)return f('feliz','Dia bom','Mais acertos que tropeços.');
+ if(a.v>=.35)return f('acordado','Dia mais ou menos','Deu para o gasto. Uma coisa a mais já muda a cara.');
+ if(a.v>=.15)return f('acabado','Dia difícil','Acontece. O próximo começa do zero.');
+ return f('caveira','Dia de caveira','Foi o fundo do poço, e passou. Não precisa treinar em dobro nem comer menos para compensar: só volte ao plano.')}
 // Números do período, para a pessoa ver o que vai bem e o que melhorar
 function resumo(days,c,ks,hoje,aberta){const md=l=>l.length?Math.round(l.reduce((a,b)=>a+b)/l.length):null,sn=[],me=[],ps=[];let ok=0,tot=0,tr=0,at=0,reg=0;
  for(const k of ks){const d=days[k];if(!d)continue;const z=sono(d),rs=Object.values(d.ref||{}).filter(x=>x?.ok).length,al=ativs(d);if(z==null&&!rs&&!d.treino?.st&&!al.length&&!num(d.passos))continue;reg++;
@@ -90,4 +106,4 @@ function resumo(days,c,ks,hoje,aberta){const md=l=>l.length?Math.round(l.reduce(
   if(tot)l.push(ok/tot>=.75?{bom:1,t:'Você marcou '+ok+' de '+tot+' refeições.'}:{bom:0,t:'Faltou marcar '+(tot-ok)+' de '+tot+' refeições.'});
   if(alvo&&(tr>=alvo||!aberta))l.push(tr>=alvo?{bom:1,t:'Meta de treinos batida: '+tr+' de '+alvo+'.'}:{bom:0,t:'Treinos feitos: '+tr+' de '+alvo+'.'})}
  return{reg,sono:S,sonoMeta:Mt,ok,tot,treinos:tr,alvo,ativMin:at,passos:md(ps),dicas:l}}
-export{resumo,DS,DL,TR,DEF,REF,slug,pad,key,add,dow,min,hm,dur,cama,todayKey,conf,sono,base,treino,agenda,num,br,ativs,atxt,somas,ler,minutos,amanha,avisos,modoDe,proximo,humor,rosto,COMECO,migra,milhar};
+export{resumo,DS,DL,TR,DEF,REF,slug,pad,key,add,dow,min,hm,dur,cama,todayKey,conf,sono,base,treino,agenda,num,br,ativs,atxt,somas,ler,minutos,amanha,avisos,modoDe,proximo,humor,dia,COMECO,migra,milhar};

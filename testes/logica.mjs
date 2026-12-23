@@ -16,3 +16,9 @@ const X={...F,vezes:3},tx=(dd,k)=>L.treino(dd,X,k),fe={treino:{st:'feito',letra:
 assert(tx({},'2026-12-25').dia);assert(!tx({},'2026-12-25').talvez);assert.equal(tx({'2026-12-21':fe,'2026-12-22':fe,'2026-12-23':fe},'2026-12-24').dia,false);
 assert.equal(L.avisos({},X,D(22,6,0)).find(a=>a.tipo==='talvez').titulo,'Vai treinar hoje?');assert(!L.avisos({'2026-12-22':{vai:false}},X,D(22,6,0)).some(a=>a.tipo==='talvez'));assert(!L.avisos({},X,D(22,20,0)).some(a=>a.tipo==='cobra'));
 assert.equal(L.ler('{"vezes":4}').plano.vezes,4);assert(L.ler('{"vezes":9}').erro);console.log('logica ok');
+// a cara do dia
+{const L=await import('../site/logica.js'),c={v:2},r=n=>Object.fromEntries(L.REF.slice(0,n).map(x=>[L.slug(x.nome),{ok:true}])),D={
+ '2026-12-14':{dormiu:'02:00',acordou:'05:00',treino:{st:'nao',letra:'A'}},'2026-12-15':{dormiu:'22:00',acordou:'06:00',ref:r(5),treino:{st:'feito',letra:'A'}},
+ '2026-12-16':{ref:r(1)},'2026-12-17':{dormiu:'22:00',acordou:'06:00',ref:r(7),treino:{st:'feito',letra:'B'}},'2026-12-18':{treino:{st:'feito',letra:'C'},ativ:{a:{tipo:'Pedal',min:40}}}};
+ const g=k=>L.dia(D,c,k,'2026-12-20')?.h??null,e=(a,b)=>{if(a!==b)throw Error('dia: '+a+' != '+b)};
+ e(g('2026-12-14'),'caveira');e(g('2026-12-15'),'oculos');e(g('2026-12-16'),'pensativo');e(g('2026-12-17'),'estrela');e(g('2026-12-18'),'forte');e(g('2026-12-19'),null);console.log('dia ok')}
