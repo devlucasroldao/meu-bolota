@@ -27,7 +27,7 @@ O projeto está em construção: funciona hoje e muda toda semana. **Quer só es
 
 ## O que ele faz
 
-| | |
+| &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | No seu dia |
 | :---: | --- |
 | <img src="site/caras/fome.png" width="64" alt=""> | **Mostra o próximo passo.** Comer, treinar ou dormir, com a hora. Fez, tocou, acabou. |
 | <img src="site/caras/desconfiado.png" width="64" alt=""> | **Percebe a água parada.** Some copo ou garrafa em um toque. Se você esquecer, ele desconfia. |
@@ -91,6 +91,8 @@ Você escolhe o quanto ele insiste:
 | **Médio** | Na hora. Se você não marcar, ele cobra uma vez, 20 minutos depois. |
 | **Bastante** | Meia hora antes, na hora, e cobra duas vezes. Sem dó. |
 
+<br>
+
 <details>
 <summary><b>O aviso não chegou? Confira isto</b></summary>
 
@@ -133,7 +135,7 @@ Falta algum? [Peça um visual novo](../../issues/new?template=visual.yml).
 
 Não precisa saber programar.
 
-| | |
+| &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | Escolha o seu jeito |
 | :---: | --- |
 | <img src="site/caras/rindo.png" width="64" alt=""> | **[Mandar uma ideia](../../issues/new?template=ideia.yml).** Função, frase de aviso ou cara nova. |
 | <img src="site/caras/tonto.png" width="64" alt=""> | **[Contar um problema](../../issues/new?template=problema.yml).** Diga o aparelho e o que aconteceu. |
@@ -202,7 +204,7 @@ O código completo está no ramo [`primeira-versao`](../../tree/primeira-versao)
 
 ## Quem fez
 
-<img src="site/lucas.webp" width="88" align="left" alt="Lucas Roldão">
+<img src="site/lucas.webp" width="88" align="left" hspace="14" alt="Lucas Roldão">
 
 Criado por **Lucas Roldão**, que fez o Bolota para si mesmo e resolveu dividir.<br>
 [Portfólio](https://devlucasroldao.vercel.app/) · [LinkedIn](https://linkedin.com/in/devlucasroldao) · [GitHub](https://github.com/devlucasroldao)
