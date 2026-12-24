@@ -1,0 +1,19 @@
+name: Ideia
+description: O que deixaria o app melhor?
+title: "Ideia: "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: c0
+    attributes:
+      label: "Qual é a ideia?"
+      description: "Pode ser uma função, uma frase ou uma cara nova."
+    validations:
+      required: true
+  - type: textarea
+    id: c1
+    attributes:
+      label: "Quando ela ajudaria você?"
+      description: "Conte uma situação do seu dia."
+    validations:
+      required: false

@@ -1,0 +1,27 @@
+name: Problema
+description: Algo quebrou ou ficou confuso
+title: "Problema: "
+labels: ["bug"]
+body:
+  - type: textarea
+    id: c0
+    attributes:
+      label: "O que aconteceu?"
+      description: "Conte o que você fez e o que apareceu. Se puder, cole um print sem dados pessoais."
+    validations:
+      required: true
+  - type: dropdown
+    id: c1
+    attributes:
+      label: "Em qual aparelho?"
+      description: "Onde você estava usando."
+      options: ["iPhone", "Android", "Computador", "Mais de um"]
+    validations:
+      required: true
+  - type: input
+    id: c2
+    attributes:
+      label: "Qual navegador?"
+      description: "Por exemplo: Safari, Chrome ou Edge."
+    validations:
+      required: false

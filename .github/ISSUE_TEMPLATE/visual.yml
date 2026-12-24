@@ -1,0 +1,19 @@
+name: Visual novo
+description: O que o Bolota precisa vestir?
+title: "Visual: "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: c0
+    attributes:
+      label: "Como é o visual?"
+      description: "Descreva o personagem. Precisa ser original, sem copiar desenho, marca ou pessoa conhecida."
+    validations:
+      required: true
+  - type: input
+    id: c1
+    attributes:
+      label: "Qual é o nome dele?"
+      description: "Quanto pior o trocadilho, melhor."
+    validations:
+      required: false
