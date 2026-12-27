@@ -100,9 +100,13 @@ async function vapid() {
 }
 // Por quanto tempo o aviso espera se o aparelho estiver sem internet, em segundos
 const validade = (t: string) => /^(suporte|resposta)-/.test(t) ? 172800 : /-antes$/.test(t) ? 1800 : t === "teste" ? 600 : 7200;
+// Só fala com os serviços de aviso dos navegadores (Google, Mozilla, Apple, Microsoft). Endereço estranho é ignorado.
+const SERVICOS = /(^|\.)(fcm\.googleapis\.com|push\.services\.mozilla\.com|push\.apple\.com|notify\.windows\.com)$/;
+const servicoOk = (u: string) => { try { const x = new URL(u); return x.protocol === "https:" && SERVICOS.test(x.hostname); } catch { return false; } };
 async function manda(aps: any[], aviso: unknown, v: any) {
   let n = 0;
   for (const a of aps) {
+    if (!servicoOk(a.endpoint)) { console.log("push ignorado: endereço fora dos serviços de aviso"); continue; }
     try {
       const r = webpush.generateRequestDetails(a.dados, JSON.stringify(aviso), { TTL: validade(String((aviso as any).tipo)), urgency: "high", vapidDetails: { subject: "https://meubolota.vercel.app", publicKey: v.publicKey, privateKey: v.privateKey } } as any);
       const x = await fetch(a.endpoint, { method: "POST", headers: r.headers as any, body: r.body as any, redirect: "error" });
@@ -126,8 +130,14 @@ Deno.serve(async (req) => {
     if (acao === "rodar") {
       const s = await segredo("cron");
       if (!s || req.headers.get("x-cron") !== s) return ok({ erro: "negado" }, 401);
-      const { data: aps, error } = await db.from("aparelhos").select("endpoint,user_id,dados").limit(1000);
-      if (error) throw error;
+      // Lê os aparelhos em blocos de 1000, para ninguém ficar de fora quando passar disso.
+      const aps: any[] = [];
+      for (let de = 0; ; de += 1000) {
+        const { data, error } = await db.from("aparelhos").select("endpoint,user_id,dados").order("endpoint").range(de, de + 999);
+        if (error) throw error;
+        aps.push(...(data ?? []));
+        if ((data ?? []).length < 1000) break;
+      }
       const v = await vapid(), agora = new Date(), desde = new Date(+agora - 30 * 864e5).toISOString().slice(0, 10);
       let n = 0;
       for (const id of new Set(aps.map((a) => a.user_id))) {
