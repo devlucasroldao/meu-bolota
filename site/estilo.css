@@ -451,7 +451,8 @@ a.op{text-decoration:none;color:inherit}
 @keyframes copoBebe{to{transform:scaleY(.12)}}
 @keyframes bolhaCopo{from{opacity:0;transform:translateY(0)}30%{opacity:1}to{opacity:0;transform:translateY(-40px)}}
 .agt .q.gole{background:var(--menta);overflow:visible}
-.agt .q.gole .bicho{width:120%;height:auto;margin:-10% -10% -14%}
+.agt .q.gole .copo{inset:4px;width:calc(100% - 8px);height:calc(100% - 8px)}
+.agt .q.gole .canudo{display:none}
 @media (prefers-reduced-motion:reduce){.copo,.copo *{animation:none!important}}
 
 /* o que ficou em branco ontem */
