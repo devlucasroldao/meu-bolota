@@ -38,6 +38,10 @@ function amanha(days,c,K,T){const A=treino(days,c,add(K,1));if(A.talvez)return'A
 // As falas dos avisos: [título, texto, cara do Bolota]. {R} é a refeição, {L} a letra do treino, {Q} a água de hoje, {M} a meta e {F} o que falta.
 // Cada dia usa uma fala diferente, em rodízio. Diga o que fazer, com humor, e nunca o cardápio: ele já está no app.
 const FALAS={
+ // quando a pessoa já pulou refeição hoje: o Bolota perde a compostura
+ fomeAntes:[['Já vai separando o prato','Você pulou comida hoje. {R} em 30 minutos e dessa vez não tem perdão.','olhao'],['Contagem regressiva','{R} em meia hora. Depois do que eu passei hoje, eu mereço.','drama']],
+ fome:[['PELO AMOR DE DEUS, COME','Você pulou comida hoje. {R} agora, antes que eu desmaie em cima do teclado.','chorao'],['Você quer me matar?','Pulou comida e agora {R}. Vai comer ou eu chamo sua mãe.','drama'],['Socorro, estou derretendo','Nada no estômago faz tempo. {R} agora. Qualquer coisa. Um pão. Uma fruta.','poca'],['Isso é um sequestro','Ou você come {R} agora ou eu não respondo por mim.','susto']],
+ fome20:[['EU AINDA ESTOU ESPERANDO','{R} era há 20 minutos e você já pulou comida hoje. Come. Agora. Por favor.','chorao'],['Vou fazer greve de fome','Ah não, espera. Quem está em greve é você. {R}, já!','drama']],
  antes:[['Falta meia hora para a boia','{R} vem aí. Já vai vendo isso.','assobio'],['Aviso de pré-fome','{R} em 30 minutos. Eu já estou pronto desde ontem.','fome'],['Vai esquentando a panela','{R} em 30 minutos. O cheiro eu imagino.','assobio'],['Se organiza aí','{R} em meia hora. Depois não diz que eu não avisei.','oculos']],
  comida:[['Tá na hora de rangar!','{R}. Larga tudo e vai comer, vai.','fome'],['Vai lá comer','{R} chamando. Eu seguro as pontas aqui.','sonhador'],['Minha barriga roncou','E eu nem tenho barriga. Bora: {R}.','fome'],['Ei. Comida.','{R}. O mundo espera vinte minutos.','oculos'],['Levanta daí','{R}. A comida não anda até você. Eu já pedi.','fome'],['Pausa obrigatória','{R}. Ordens da bolota.','bigode'],['Bora encher o tanque','{R}. Ninguém vai longe na reserva.','feliz'],['Solta esse celular','Mas primeiro lê isto: {R}. Agora sim, vai.','vesgo'],['Tem alguém com fome aqui','Sou eu. Mas quem come é você. {R}!','olhao']],
  c20:[['Comeu ou tá me enrolando?','{R} foi há 20 minutos. Comeu? Marca. Não comeu? Corre.','fiscal'],['Tô de olho','{R}: cadê? Se já comeu, só me conta.','desconfiado'],['Esqueceu de comer ou de marcar?','{R}, 20 minutos atrás. Uma das duas foi.','fiscal'],['Alô? Mesa um?','{R} esfriando. Marca aqui quando for.','preocupado'],['Vai ou não vai?','{R}. Eu não almocei, não jantei, só esperei.','bravo']],
@@ -67,9 +71,10 @@ function avisos(days,c,n){const K=todayKey(n),m=minutos(n),d=days[K]||{},T=trein
  if(N>1)por('cama',cama(b)+30,'cama-30','cama30');
  if(N)por('cama',cama(b)+90,'acabado','cama90');
  let i=0;for(const x of agenda(c,K,T.dia)){const t=min(x[0]);if(x[3]){const s='r-'+x[3],v={R:x[1]},z=2*i++;if(d.ref?.[x[3]]?.ok)continue;
-   if(N>1)por('comida',t-30,s+'-antes','antes',v,z);
-   por('comida',t,s,'comida',v,z);
-   if(N)por('comida',t+20,s+'-20','c20',v,z);
+   const fo=Object.values(d.ref||{}).some((r:any)=>r?.ok&&r.q==='pulou');
+   if(N>1)por('comida',t-30,s+'-antes',fo?'fomeAntes':'antes',v,z);
+   por('comida',t,s,fo?'fome':'comida',v,z);
+   if(N)por('comida',t+20,s+'-20',fo?'fome20':'c20',v,z);
    if(N>1)por('comida',t+60,s+'-60','c60',v,z)}
   if(x[1]==='Treino'&&!d.treino?.st){if(N>1)por('treino',t-30,'treino-antes','tAntes',{L});
    por('treino',t,'treino',T.pouco?'tLeve':'treino',{L});
@@ -99,7 +104,8 @@ async function vapid() {
   return JSON.parse(v!);
 }
 // Por quanto tempo o aviso espera se o aparelho estiver sem internet, em segundos
-const validade = (t: string) => /^(suporte|resposta)-/.test(t) ? 172800 : /-antes$/.test(t) ? 1800 : t === "teste" ? 600 : 7200;
+// aviso velho não serve: refeição vale 45 minutos, o resto 2 horas. Assim o notebook ligado de manhã não recebe a madrugada inteira
+const validade = (t: string) => /^(suporte|resposta)-/.test(t) ? 172800 : /-antes$/.test(t) ? 1800 : t === "teste" ? 600 : /^r-/.test(t) ? 2700 : 7200;
 async function manda(aps: any[], aviso: unknown, v: any) {
   let n = 0;
   for (const a of aps) {

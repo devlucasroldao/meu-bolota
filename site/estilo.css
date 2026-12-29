@@ -430,3 +430,33 @@ a.op{text-decoration:none;color:inherit}
 .exe small{white-space:normal!important;overflow:visible!important}
 .rar{display:flex;align-items:center;gap:8px}.rar i{font-style:normal;font-size:.72em;letter-spacing:1px;background:var(--amarelo);color:var(--no-amarelo);border-radius:9px;padding:3px 7px}
 .maos{animation:acena .5s ease-in-out infinite alternate}@keyframes acena{to{transform:translateY(-9px)}}.demo .toque .bicho{transition:opacity .12s}.demo.vazio .toque .bicho{opacity:0}.aqui{animation:aqui .75s ease-in-out 5!important;position:relative;z-index:2}@keyframes aqui{50%{box-shadow:0 0 0 7px color-mix(in srgb,var(--amarelo) 85%,transparent);transform:scale(1.03)}}
+
+/* água: um botão grande para o recipiente de sempre, os outros pequenos */
+.agc:has(>.agp){display:flex;flex-direction:column;gap:10px;padding-bottom:3px}
+.agc .agp{display:flex;align-items:center;gap:12px;justify-content:flex-start;text-align:left;width:100%;min-height:64px;padding:12px 18px;background:var(--verde);border-color:var(--verde);color:var(--carta);--bd:color-mix(in srgb,var(--verde) 60%,#000)}
+.agc .agp .ic{width:26px;height:26px;color:var(--carta)}
+.agc .agp b{font-size:19px;justify-content:flex-start}
+.agc .agp small{color:inherit;opacity:.85;text-align:left;margin:0}
+.agx{display:flex;flex-wrap:wrap;gap:8px}
+.agc .agx button{min-height:44px;padding:8px 14px;border-radius:999px;display:flex;align-items:center;gap:6px;font-weight:800;font-size:15.500px;flex:1 1 130px}
+.agc .agx small{display:inline;margin:0;font-weight:600}
+/* o Bolota bebendo de canudinho */
+.toque,.agt .q{position:relative}
+.copo{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+.copo{animation:copoEntra .35s cubic-bezier(.2,.9,.3,1.3) both}
+.copo .nivel{transform-box:fill-box;transform-origin:50% 100%;animation:copoBebe 2.200s .3s ease-in both}
+.copo .bolhas circle{animation:bolhaCopo 1s ease-out infinite}
+.copo .bolhas circle:nth-child(2){animation-delay:.35s}.copo .bolhas circle:nth-child(3){animation-delay:.7s}
+@keyframes copoEntra{from{opacity:0;transform:translateX(18%) rotate(12deg)}}
+@keyframes copoBebe{to{transform:scaleY(.12)}}
+@keyframes bolhaCopo{from{opacity:0;transform:translateY(0)}30%{opacity:1}to{opacity:0;transform:translateY(-40px)}}
+.agt .q.gole{background:var(--menta);overflow:visible}
+.agt .q.gole .bicho{width:120%;height:auto;margin:-10% -10% -14%}
+@media (prefers-reduced-motion:reduce){.copo,.copo *{animation:none!important}}
+
+/* o que ficou em branco ontem */
+.aviso.bo{flex-wrap:wrap}
+.aviso.bo p{flex:1 1 200px}
+.aviso.bo .acoes{display:flex;gap:8px;flex:1 1 100%;margin:0}
+.aviso.bo .acoes .b,.aviso.bo .acoes .p{flex:1;min-height:44px}
+.aviso.bo small{display:block;margin-top:2px}

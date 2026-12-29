@@ -103,3 +103,6 @@ monstro:['Raaawr. Desculpa. É o sono.','Não acende a luz.','Eu já fui bonito.
 acabado:['Olha o meu estado.','Eu só queria dormir.','Apaga a luz, pelo amor.'],
 dormindo:['Zzz. Volta mais tarde.','Shhh.','Cinco minutinhos.']};
 export const frase=(h,i)=>FR[h][i%FR[h].length];
+// fome e sede de verdade trocam a fala da cara, até a careta nova de boca seca chegar
+const FA={fome:{chorao:['Pelo amor de Deus, come alguma coisa!','Eu tô vendo miragem de pão.','Minha barriga está fazendo um show. Ninguém comprou ingresso.'],preocupado:['Faz tempo que nada entra aqui. Só estou dizendo.','Um lanchinho não ia mal, hein?','Tô ficando fraco. Bem fraquinho.']},sede:{desconfiado:['Você bebeu água hoje? Hmm.','Estou secando igual uva-passa.','Minha boca está um deserto. Cadê a garrafa?']}};
+export const falaAp=(h,ap,i)=>{const l=ap?.fome&&FA.fome[h]||ap?.sede&&FA.sede[h];return l?l[i%l.length]:''};

@@ -26,9 +26,10 @@ function treino(days,c,k){
   return{seg,wk,feitos,meta,letra,hoje,resta,talvez:resta>0&&folga&&vai==null&&!hoje,dia:resta>0&&(vai===true||!folga&&vai!==false),repo:false,prox:vz>feitos&&dias>1?add(k,1):add(seg,7),proxLetra:hoje?.st==='feito'?nx(letra):letra,pouco:(sono(days[k])??999)<300}}
  let prox=add(k,1);for(let i=0;i<13&&!treina(prox);i++)prox=add(prox,1);
  return{seg,wk,feitos,meta,letra,hoje,dia:treina(k),repo:treina(k)&&!base(c,k).plan,prox,proxLetra:hoje?.st==='feito'?nx(letra):letra,pouco:(sono(days[k])??999)<300}}
-function agenda(c,k,tr){const b=base(c,k),a=[];
+// livre: mostra a linha do treino mesmo em dia de descanso, sem o pré-treino
+function agenda(c,k,tr,livre){const b=base(c,k),a=[];
  a.push([b.acordar,'Acordar',c.aoAcordar??'Água e creatina']);
- if(tr)a.push([b.pos?hm(min(b.acordar)+15):hm(min(b.acordar)+40),'Treino','']);
+ if(tr||livre)a.push([b.pos?hm(min(b.acordar)+15):hm(min(b.acordar)+40),'Treino','']);
  for(const x of c.refeicoes||REF){const q=x.quando;if(q==='treino'&&(!tr||b.pos)||q==='aula'&&!b.aula||q==='sem aula'&&b.aula)continue;a.push([x.hora,x.nome,x.itens,slug(x.nome)])}
  a.push([b.dormir,'Dormir','']);const o=x=>x[1]==='Dormir'?cama(b):min(x[0]);return a.sort((x,y)=>o(x)-o(y))}
 const num=t=>{const x=parseFloat(String(t).replace(',','.'));return x>0&&x<100000?Math.round(x*100)/100:null};
@@ -65,6 +66,10 @@ function amanha(days,c,K,T){const A=treino(days,c,add(K,1));if(A.talvez)return'A
 // As falas dos avisos: [título, texto, cara do Bolota]. {R} é a refeição, {L} a letra do treino, {Q} a água de hoje, {M} a meta e {F} o que falta.
 // Cada dia usa uma fala diferente, em rodízio. Diga o que fazer, com humor, e nunca o cardápio: ele já está no app.
 const FALAS={
+ // quando a pessoa já pulou refeição hoje: o Bolota perde a compostura
+ fomeAntes:[['Já vai separando o prato','Você pulou comida hoje. {R} em 30 minutos e dessa vez não tem perdão.','olhao'],['Contagem regressiva','{R} em meia hora. Depois do que eu passei hoje, eu mereço.','drama']],
+ fome:[['PELO AMOR DE DEUS, COME','Você pulou comida hoje. {R} agora, antes que eu desmaie em cima do teclado.','chorao'],['Você quer me matar?','Pulou comida e agora {R}. Vai comer ou eu chamo sua mãe.','drama'],['Socorro, estou derretendo','Nada no estômago faz tempo. {R} agora. Qualquer coisa. Um pão. Uma fruta.','poca'],['Isso é um sequestro','Ou você come {R} agora ou eu não respondo por mim.','susto']],
+ fome20:[['EU AINDA ESTOU ESPERANDO','{R} era há 20 minutos e você já pulou comida hoje. Come. Agora. Por favor.','chorao'],['Vou fazer greve de fome','Ah não, espera. Quem está em greve é você. {R}, já!','drama']],
  antes:[['Falta meia hora para a boia','{R} vem aí. Já vai vendo isso.','assobio'],['Aviso de pré-fome','{R} em 30 minutos. Eu já estou pronto desde ontem.','fome'],['Vai esquentando a panela','{R} em 30 minutos. O cheiro eu imagino.','assobio'],['Se organiza aí','{R} em meia hora. Depois não diz que eu não avisei.','oculos']],
  comida:[['Tá na hora de rangar!','{R}. Larga tudo e vai comer, vai.','fome'],['Vai lá comer','{R} chamando. Eu seguro as pontas aqui.','sonhador'],['Minha barriga roncou','E eu nem tenho barriga. Bora: {R}.','fome'],['Ei. Comida.','{R}. O mundo espera vinte minutos.','oculos'],['Levanta daí','{R}. A comida não anda até você. Eu já pedi.','fome'],['Pausa obrigatória','{R}. Ordens da bolota.','bigode'],['Bora encher o tanque','{R}. Ninguém vai longe na reserva.','feliz'],['Solta esse celular','Mas primeiro lê isto: {R}. Agora sim, vai.','vesgo'],['Tem alguém com fome aqui','Sou eu. Mas quem come é você. {R}!','olhao']],
  c20:[['Comeu ou tá me enrolando?','{R} foi há 20 minutos. Comeu? Marca. Não comeu? Corre.','fiscal'],['Tô de olho','{R}: cadê? Se já comeu, só me conta.','desconfiado'],['Esqueceu de comer ou de marcar?','{R}, 20 minutos atrás. Uma das duas foi.','fiscal'],['Alô? Mesa um?','{R} esfriando. Marca aqui quando for.','preocupado'],['Vai ou não vai?','{R}. Eu não almocei, não jantei, só esperei.','bravo']],
@@ -94,9 +99,10 @@ function avisos(days,c,n){const K=todayKey(n),m=minutos(n),d=days[K]||{},T=trein
  if(N>1)por('cama',cama(b)+30,'cama-30','cama30');
  if(N)por('cama',cama(b)+90,'acabado','cama90');
  let i=0;for(const x of agenda(c,K,T.dia)){const t=min(x[0]);if(x[3]){const s='r-'+x[3],v={R:x[1]},z=2*i++;if(d.ref?.[x[3]]?.ok)continue;
-   if(N>1)por('comida',t-30,s+'-antes','antes',v,z);
-   por('comida',t,s,'comida',v,z);
-   if(N)por('comida',t+20,s+'-20','c20',v,z);
+   const fo=Object.values(d.ref||{}).some(r=>r?.ok&&r.q==='pulou');
+   if(N>1)por('comida',t-30,s+'-antes',fo?'fomeAntes':'antes',v,z);
+   por('comida',t,s,fo?'fome':'comida',v,z);
+   if(N)por('comida',t+20,s+'-20',fo?'fome20':'c20',v,z);
    if(N>1)por('comida',t+60,s+'-60','c60',v,z)}
   if(x[1]==='Treino'&&!d.treino?.st){if(N>1)por('treino',t-30,'treino-antes','tAntes',{L});
    por('treino',t,'treino',T.pouco?'tLeve':'treino',{L});
@@ -123,10 +129,18 @@ function astral(days,c,n){const K=todayKey(n),d=days[K]||{},q=contaR(c,d),at=atr
  const st=d.treino?.st;b+=(st==='feito'?2:st==='minimo'?1:0)+(ativs(d).length?1:0);if(f.length)f.push('Ainda dá tempo. Uma coisa certa agora e eu paro de chorar.');
  // a cara de novela é surpresa: num dia ruim ela só aparece de vez em quando
  return{h:r-b>=4?numD(K)%7===0?'drama':numD(K)%2?'poca':'preocupado':r-b>=1.5?'preocupado':b-r>=4?'oculos':b-r>=2.5?'feliz':'',f}}
-function humor(days,c,n){const p=proximo(days,c,n),K=todayKey(n),T=treino(days,c,K);
+// fome e sede de verdade: pulou refeição, horas sem comer, água muito atrás do que já devia ter
+function aperto(days,c,n){const K=todayKey(n),d=days[K]||{},b=base(c,K),m=minutos(n),ac=d.acordou?min(d.acordou):min(b.acordar),q=contaR(c,d);
+ if(m<ac)return{fome:0,sede:false};
+ const hs=agenda(c,K,treino(days,c,K).dia).filter(x=>x[3]&&!(d.ref?.[x[3]]?.ok&&qualR(c,x[3],d.ref[x[3]])==='pulou')).map(x=>d.ref?.[x[3]]?.ok&&d.ref[x[3]].h||x[0]).map(min).filter(t=>t>=ac-30&&t<=m),ult=hs.length?Math.max(...hs):ac,sem=m-ult;
+ const fome=(q.pulou?1:0)+(sem>=300?1:0)+(sem>=420?1:0);
+ const M=c.agua?.meta||0,fim=cama(b),esp=M&&m-ac>=150?M*Math.min(1,(m-ac)/Math.max(60,fim-ac)):0,sede=!!esp&&totA(d)<esp*.35;
+ return{fome,sede,sem}}
+function humor(days,c,n){const p=proximo(days,c,n),K=todayKey(n),T=treino(days,c,K),ap=aperto(days,c,n);
  if(p.tipo==='dormindo')return'dormindo';if(p.tipo==='cama'&&p.falta<=-90)return p.falta<=-150?'monstro':'acabado';if(p.tipo==='cama'&&p.falta<=60)return'sono';
- if(p.tipo==='comida'&&p.falta<=-45)return'bravo';if(p.tipo==='comida'&&p.falta<=-20)return'fiscal';if(T.dia&&!T.hoje&&minutos(n)>=1200)return'bravo';
- if(p.falta<=30){if(p.tipo==='comida')return'fome';if(p.tipo==='treino')return'foco'}return astral(days,c,n).h||'acordado'}
+ if(p.tipo==='comida'&&p.falta<=-45)return ap.fome?'chorao':'bravo';if(p.tipo==='comida'&&p.falta<=-20)return'fiscal';if(T.dia&&!T.hoje&&minutos(n)>=1200)return'bravo';
+ if(p.falta<=30){if(p.tipo==='comida')return ap.fome?'chorao':'fome';if(p.tipo==='treino')return'foco'}
+ return ap.fome>=2?'chorao':astral(days,c,n).h||(ap.fome?'preocupado':ap.sede?'desconfiado':'acordado')}
 // Como foi o dia, para dar a cara do Bolota. Falta de anotação não vira nota ruim: sem duas áreas anotadas, o dia fica "pouco anotado".
 // como foi a refeição: sim (no plano), meio, fora, pulou ou '' (a pessoa ainda não disse)
 const qualR=(c,s,r)=>{if(!r?.ok)return'';if(r.q)return r.q;const p=(c.refeicoes||REF).find(x=>slug(x.nome)===s);return!r.txt||p&&[p.itens,...(p.outras||[])].includes(r.txt)?'sim':''};
@@ -163,4 +177,4 @@ function resumo(days,c,ks,hoje,aberta){const md=l=>l.length?Math.round(l.reduce(
   else if(tot)l.push(ok/tot>=.75?{bom:1,t:'Você marcou '+ok+' de '+tot+' refeições.'}:{bom:0,t:'Faltou marcar '+(tot-ok)+' de '+tot+' refeições.'});
   if(alvo&&(tr>=alvo||!aberta))l.push(tr>=alvo?{bom:1,t:'Meta de treinos batida: '+tr+' de '+alvo+'.'}:{bom:0,t:'Treinos feitos: '+tr+' de '+alvo+'.'})}
  return{reg,qs,sono:S,sonoMeta:Mt,ok,tot,treinos:tr,alvo,ativMin:at,passos:md(ps),dicas:l}}
-export{FALAS,falaA,numD,resumo,astral,qualR,contaR,atraso,DS,DL,TR,DEF,REF,slug,pad,key,add,dow,min,hm,dur,cama,todayKey,conf,sono,base,treino,agenda,num,br,ativs,aguas,totA,litro,sonecas,durS,atxt,somas,ler,minutos,amanha,avisos,modoDe,proximo,humor,dia,COMECO,migra,milhar};
+export{aperto,FALAS,falaA,numD,resumo,astral,qualR,contaR,atraso,DS,DL,TR,DEF,REF,slug,pad,key,add,dow,min,hm,dur,cama,todayKey,conf,sono,base,treino,agenda,num,br,ativs,aguas,totA,litro,sonecas,durS,atxt,somas,ler,minutos,amanha,avisos,modoDe,proximo,humor,dia,COMECO,migra,milhar};
